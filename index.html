@@ -62,7 +62,7 @@ header h1{margin:0;font-size:30px;line-height:1.1}
 <div id="notice" class="hide"></div>
 <header class="wrap" id="hd">
   <h1 id="hTitle">Today</h1>
-  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v9</span></div>
+  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v10</span></div>
   <div class="sub" id="hSub"></div>
   <p id="hKcal" class="hide"></p>
 </header>
@@ -220,10 +220,17 @@ textarea.in{min-height:72px;resize:vertical}
 .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
 .acts .ghost,.acts .primary{padding:0 18px}
 .del{margin-right:auto;border-color:#c0505a!important;color:#ff9aa2!important}
+.gw{display:flex;gap:8px}.gw .in{flex:1}.gp{flex:none;height:48px}
+.gtag{display:inline-block;font-size:11px;font-weight:600;color:var(--acc2);border:1px solid var(--acc2);border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:1px}
 </style>
 <dialog id="ed">
   <form id="edForm" novalidate>
     <h3 id="edTitle">Log a session</h3>
+    <div class="f"><label for="fGarmin">From Garmin (optional)</label>
+      <div class="gw"><input id="fGarmin" class="in" placeholder="Paste a Garmin share here" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" class="ghost gp" id="gPaste">Paste</button></div>
+      <p class="hint" id="gInfo">In Garmin Connect: activity › Share › Copy. Then tap Paste.</p>
+    </div>
     <div class="f"><span class="l">Type</span><div class="sg" id="sportSeg"></div></div>
     <div class="f"><span class="l">Status</span><div class="sg" id="statusSeg"></div></div>
     <div class="f"><label for="fTitle">Name (optional)</label><input id="fTitle" class="in" placeholder="e.g. Bike commute" maxlength="60"></div>
@@ -242,7 +249,7 @@ textarea.in{min-height:72px;resize:vertical}
       <button type="button" class="ghost" id="cancelBtn">Cancel</button>
       <button type="submit" class="primary" id="saveBtn">Save</button>
     </div>
-    <p class="hint" id="saveHint">Add a duration or a distance to save.</p>
+    <p class="hint" id="saveHint">Add a duration, a distance or a Garmin link to save.</p>
   </form>
 </dialog>
 
@@ -295,7 +302,7 @@ textarea.in{min-height:72px;resize:vertical}
    - It does no training calculations (zones, loads, calories from macros).
      Any added later must come from cited research, noted here. */
 
-const APP_VERSION = '9';  // shown at the bottom of Today, so you can see which copy you're on
+const APP_VERSION = '10';  // shown at the bottom of Today, so you can see which copy you're on
 const KEY = 'runit.v1';               // where data is saved in this browser (kept from the first version)
 const EST_RACE = '2028-09-17';        // estimate until the official date is set
 const SPORTS = [
@@ -346,7 +353,28 @@ function cleanSession(r){
     km:sport === 'gym' ? 0 : Math.max(0, Number(r.km) || 0),
     feel:rating(r.feel), notes:String(r.notes || '').slice(0,2000),
     status:r.status === 'planned' ? 'planned' : 'done',
+    garmin:garminLink(r.garmin),
     updated:stamp(r), deleted:!!r.deleted};
+}
+/* ---------- Garmin share links ----------
+   Garmin's share text looks like: "Check out my running activity on Garmin Connect.
+   #beatyesterday https://connect.garmin.com/modern/activity/25396521668".
+   The app keeps the link and works out the type from the words. It can't read the time
+   or distance from Garmin itself (Garmin only shows those when you're signed in), so on
+   Sundays Claude fills those in from your Garmin data and makes sure nothing is counted twice. */
+function garminLink(t){
+  const m = String(t || '').match(/https:\/\/connect\.garmin\.(?:com|cn)\/[^\s"'<>]+/);
+  return m ? m[0].slice(0, 200) : '';
+}
+const garminId = url => (String(url).match(/activity\/(\d+)/) || [])[1] || '';
+function garminSport(t){
+  t = String(t || '').toLowerCase();
+  if (/swim/.test(t)) return 'swim';
+  if (/cycl|bik|ride|riding/.test(t)) return 'bike';
+  if (/walk|hik/.test(t)) return 'walk';
+  if (/strength|gym|weight|hiit|cardio|yoga|pilates/.test(t)) return 'gym';
+  if (/run|jog|treadmill/.test(t)) return 'run';
+  return '';
 }
 function cleanCheckin(r){
   if (!r || !isDay(r.date)) return null;
@@ -494,11 +522,11 @@ function rowHTML(s){
   const done = s.status === 'done';
   const bits = [s.mins ? durText(s.mins) : '', distText(s), done && s.feel ? FEELS[s.feel-1] : '', done ? 'Completed' : 'Planned']
     .filter(Boolean).join(' · ');
-  const t = esc(titleOf(s));
+  const t = esc(titleOf(s)) + (s.garmin ? '<span class="gtag">Garmin</span>' : '');
   return `<div class="sr">
-    <button class="tick" data-act="tick" data-id="${esc(s.id)}" aria-pressed="${done}" aria-label="${t} completed">${TICK}</button>
+    <button class="tick" data-act="tick" data-id="${esc(s.id)}" aria-pressed="${done}" aria-label="${esc(titleOf(s))} completed">${TICK}</button>
     <div class="g"><div class="st">${t}</div><div class="sd">${esc(bits)}</div></div>
-    <button class="link" data-act="edit" data-id="${esc(s.id)}" aria-label="Edit ${t}">Edit</button></div>`;
+    <button class="link" data-act="edit" data-id="${esc(s.id)}" aria-label="Edit ${esc(titleOf(s))}">Edit</button></div>`;
 }
 const byDay = (a, b) => a.date.localeCompare(b.date) || (a.status === b.status ? 0 : a.status === 'done' ? -1 : 1) || a.updated - b.updated;
 
@@ -540,6 +568,7 @@ function vToday(){
   <section class="card">
     <h2>Log a session</h2>
     <div class="g5">${SPORTS.map(s => `<button class="chip" data-act="new" data-sport="${s.id}">${s.name}</button>`).join('')}</div>
+    <button class="ghost" data-act="garmin" style="width:100%;margin-top:8px">Paste from Garmin</button>
     ${sess.length ? sess.map(rowHTML).join('') : `<p class="hint" style="margin-top:12px">Nothing logged or planned for this day yet.</p>`}
   </section>
   <p class="sm" style="margin:0 2px">Run It only records what you enter. It doesn't give advice. · Version ${APP_VERSION}</p>`;
@@ -598,7 +627,7 @@ function vLog(){
     if (m !== month) { month = m; html += `<div class="month">${esc(m)}</div>`; }
     const bits = [s.mins ? durText(s.mins) : '', distText(s), s.feel ? FEELS[s.feel-1] : ''].filter(Boolean).join(' · ');
     html += `<button class="lr" data-act="edit" data-id="${esc(s.id)}">
-      <span><div class="st">${esc(titleOf(s))}</div><div class="sd">${esc(bits)}</div>${s.notes ? `<div class="nt">${esc(s.notes)}</div>` : ''}</span>
+      <span><div class="st">${esc(titleOf(s))}${s.garmin ? '<span class="gtag">Garmin</span>' : ''}</div><div class="sd">${esc(bits || 'Details come from Garmin on Sunday')}</div>${s.notes ? `<div class="nt">${esc(s.notes)}</div>` : ''}</span>
       <span class="dt">${esc(fmt(s.date, {weekday:'short'}))}<br>${esc(fmt(s.date, {day:'numeric', month:'short'}))}</span></button>`;
   }
   return `
@@ -1005,6 +1034,13 @@ document.addEventListener('click', e => {
     const s = S.sessions.find(x => x.id === id);
     if (s) { s.status = s.status === 'done' ? 'planned' : 'done'; s.updated = Date.now(); save(); render(); }
   }
+  else if (a === 'garmin') {
+    readClipboard().then(t => {
+      openEditor(null, {sport:garminSport(t) || 'run', date:day, status:'done'});
+      if (t && garminLink(t)) useGarmin(t);
+      else $('gInfo').textContent = 'Copy the share from Garmin Connect first (activity › Share › Copy), then tap Paste here.';
+    });
+  }
   else if (a === 'copyweek') copyWeek();
   else if (a === 'export') exportData();
   else if (a === 'import') $('importFile').click();
@@ -1071,7 +1107,7 @@ function refreshForm(){
   $('fDist').placeholder = sp === 'swim' ? 'e.g. 1000' : 'e.g. 10.5';
   $('feelF').classList.toggle('hide', st !== 'done');
   if (st === 'done') $('fDate').max = today(); else $('fDate').removeAttribute('max');
-  const ok = totalMins() > 0 || (sp !== 'gym' && distVal() > 0);
+  const ok = totalMins() > 0 || (sp !== 'gym' && distVal() > 0) || !!garminLink($('fGarmin').value);
   $('saveBtn').disabled = !ok;
   $('saveHint').classList.toggle('hide', ok);
 }
@@ -1091,9 +1127,42 @@ function openEditor(s, preset){
   $('fDist').value = !v.km ? '' : v.sport === 'swim' ? Math.round(v.km * 1000) : +v.km.toFixed(2);
   for (const r of document.querySelectorAll('input[name=feel]')) r.checked = Number(r.value) === v.feel;
   $('fNotes').value = v.notes;
+  $('fGarmin').value = v.garmin || '';
+  showGarmin();
   refreshForm();
   $('ed').showModal();
 }
+// When a Garmin share is pasted: keep the link and pick the type from its words.
+function useGarmin(text){
+  const link = garminLink(text);
+  if (!link) { $('gInfo').textContent = "That isn't a Garmin Connect link. In Garmin Connect: activity › Share › Copy."; return false; }
+  $('fGarmin').value = link;
+  const sp = garminSport(text);
+  if (sp) $('sp-' + sp).checked = true;
+  $('st-done').checked = true;
+  showGarmin(sp);
+  refreshForm();
+  return true;
+}
+function showGarmin(sp){
+  const link = garminLink($('fGarmin').value);
+  $('gInfo').innerHTML = link
+    ? `Linked to Garmin activity ${esc(garminId(link) || '')}${sp ? ` (${esc(SPORTS.find(x => x.id === sp).name.toLowerCase())})` : ''}. <a href="${esc(link)}" target="_blank" rel="noopener">Open in Garmin</a>. Time and distance are optional: Claude adds them from Garmin on Sunday.`
+    : 'In Garmin Connect: activity › Share › Copy. Then tap Paste.';
+}
+async function readClipboard(){
+  try { return await navigator.clipboard.readText(); } catch(e) { return ''; }
+}
+$('gPaste').addEventListener('click', async () => {
+  const t = await readClipboard();
+  if (t) useGarmin(t);
+  else { $('fGarmin').focus(); $('gInfo').textContent = 'Press and hold in the box, then tap Paste.'; }
+});
+$('fGarmin').addEventListener('paste', e => {
+  const t = (e.clipboardData || window.clipboardData)?.getData('text');
+  if (t) { e.preventDefault(); useGarmin(t); }
+});
+$('fGarmin').addEventListener('change', () => { if ($('fGarmin').value.trim()) useGarmin($('fGarmin').value); else showGarmin(); });
 $('edForm').addEventListener('input', refreshForm);
 $('edForm').addEventListener('change', refreshForm);
 $('cancelBtn').addEventListener('click', () => $('ed').close());
@@ -1102,11 +1171,12 @@ $('edForm').addEventListener('submit', e => {
   const sport = radio('sport') || 'run', status = radio('status') || 'done';
   let km = distVal();
   if (sport === 'swim') km = km / 1000;            // swims are typed in metres, saved in km
-  if (totalMins() <= 0 && !(sport !== 'gym' && km > 0)) return;
+  const garmin = garminLink($('fGarmin').value);
+  if (totalMins() <= 0 && !(sport !== 'gym' && km > 0) && !garmin) return;
   let date = isDay($('fDate').value) ? $('fDate').value : today();
   if (status === 'done' && date > today()) date = today();
   const rec = cleanSession({id: editing ? editing.id : newId(), date, sport, status, title:$('fTitle').value.trim(),
-    mins:totalMins(), km, feel:radio('feel'), notes:$('fNotes').value.trim(), updated:Date.now()});
+    mins:totalMins(), km, feel:radio('feel'), notes:$('fNotes').value.trim(), garmin, updated:Date.now()});
   S.sessions = S.sessions.filter(x => x.id !== rec.id).concat(rec);
   save(); render();
   $('ed').close();
@@ -1187,7 +1257,8 @@ function dashboardRows(){
     checkins:Object.values(S.checkins).sort(byDate).map(c => ({date:c.date, prednisolone_mg:n(c.pred), alcohol_free:yn(c.alcoholFree),
       beers:c.alcoholFree === false ? c.beers : '', sleep:n(c.sleep), food:n(c.food), energy:n(c.energy), skin:n(c.skin)})),
     sessions:live().filter(s => s.status === 'done').sort(byDate).map(s => ({date:s.date, sport:s.sport,
-      duration_min:s.mins || '', distance_km:s.km ? +s.km.toFixed(3) : '', source:'Run It app'})),
+      duration_min:s.mins || '', distance_km:s.km ? +s.km.toFixed(3) : '', source:s.garmin ? 'Garmin (linked in Run It)' : 'Run It app',
+      garmin_url:s.garmin || ''})),
     benchmarks:S.bench.filter(b => !b.deleted && !b.id.startsWith('seed-')).sort(byDate).map(benchRow),
     food:Object.values(S.food).sort(byDate).map(f => ({date:f.date, protein_g:n(f.p), carbs_g:n(f.c), fat_g:n(f.f), kcal:n(f.kcal), meal_notes:f.meal})),
     weights:S.weights.filter(w => !w.deleted).sort(byDate).map(w => ({date:w.date, weight_kg:w.kg}))
