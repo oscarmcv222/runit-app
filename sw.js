@@ -4,8 +4,8 @@
 // (at the pool, on a ride). Your training and check-in data is NOT in here: it lives
 // in the browser's own storage on the device and never leaves it.
 
-const CACHE = 'run-it-v11';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-rb-180.png', './icon-rb-512.png'];
+const CACHE = 'run-it-v12';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-rb-180.png', './icon-rb-512.png', './food-db.json'];
 
 // First visit: save the app's files.
 self.addEventListener('install', e => {

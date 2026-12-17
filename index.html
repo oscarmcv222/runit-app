@@ -62,7 +62,7 @@ header h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing
 <div id="notice" class="hide"></div>
 <header class="wrap" id="hd">
   <h1 id="hTitle">Today</h1>
-  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v11</span></div>
+  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v12</span></div>
   <div class="sub" id="hSub"></div>
   <p id="hKcal" class="hide"></p>
 </header>
@@ -317,7 +317,7 @@ textarea.in{min-height:72px;resize:vertical}
    - It does no training calculations (zones, loads, calories from macros).
      Any added later must come from cited research, noted here. */
 
-const APP_VERSION = '11';  // shown at the bottom of Today, so you can see which copy you're on
+const APP_VERSION = '12';  // shown at the bottom of Today, so you can see which copy you're on
 const KEY = 'runit.v1';               // where data is saved in this browser (kept from the first version)
 const EST_RACE = '2028-09-17';        // estimate until the official date is set
 const SPORTS = [
@@ -759,9 +759,194 @@ function drawWeight(){
 }
 
 /* ══════════ FOOD (describe what you ate, macros, weight) ══════════ */
-// The food database (per 100 g, from the official Australian Food Composition Database)
-// is added in the next step. Until then, "Work out macros" is hidden and you can type numbers.
-const FOOD_DB = [];
+/* ---------- Work out macros ----------
+   Food values per 100 g come from the Australian Food Composition Database, Release 3
+   (Food Standards Australia New Zealand, Dec 2025), saved in food-db.json beside this page.
+   Portion sizes below are ASSUMED typical amounts (they are not in that database), so the
+   app shows them and you change the grams to what you actually ate. */
+let DB = null;
+async function loadDB(){
+  if (DB) return DB;
+  const j = await (await fetch('food-db.json')).json();
+  DB = {foods:j.foods, byKey:new Map(j.foods.map(f => [f[0], f]))};
+  return DB;
+}
+// [words people type | ..., AFCD food key, assumed grams for one, assumed grams per unit word]
+const ALIASES = [
+  ['egg|eggs|boiled egg|boiled eggs|hard boiled egg|hard boiled eggs','F003721',50],
+  ['fried egg|fried eggs','F003718',50], ['poached egg|poached eggs','F003725',50],
+  ['scrambled egg|scrambled eggs','F003732',120], ['egg white|egg whites','F003705',33],
+  ['toast|white toast','F001541',35,{slice:35}], ['bread|white bread','F001463',35,{slice:35}],
+  ['wholemeal toast|whole meal toast|brown toast','F001597',35,{slice:35}], ['wholemeal bread|whole meal bread|brown bread','F001553',35,{slice:35}],
+  ['multigrain toast|grain toast|mixed grain toast','F001644',35,{slice:35}], ['multigrain bread|grain bread|mixed grain bread','F001621',35,{slice:35}],
+  ['sourdough|sourdough toast|rye toast','F001451',40,{slice:40}],
+  ['wrap|wraps|tortilla','F001415',60], ['pita|pita bread|lebanese bread','F001401',60], ['bagel','F000234',90],
+  ['english muffin|english muffins','F005898',65], ['crumpet|crumpets','F003313',50],
+  ['avocado|avo','F000162',140], ['banana|bananas','F000262',120], ['apple|apples','F000105',150],
+  ['orange|oranges','F006277',130], ['pear|pears','F006606',170], ['kiwi|kiwifruit','F004816',75], ['mango','F005299',200],
+  ['blueberries|blueberry','F001290',150,{cup:150,handful:40}], ['strawberries|strawberry','F008952',150,{cup:150}],
+  ['raspberries|raspberry','F007619',125,{cup:125}], ['grapes|grape','F004260',150,{cup:150}],
+  ['watermelon','F005520',150,{cup:150}], ['pineapple','F006702',165,{cup:165}], ['dates|date','F003496',8],
+  ['oats|rolled oats|oat','F006143',45,{cup:90}], ['porridge','F007164',250,{bowl:250,cup:250}],
+  ['porridge with milk','F007156',250,{bowl:250,cup:250}],
+  ['muesli','F005857',55,{cup:110,bowl:60}], ['granola','F009807',55,{cup:110,bowl:60}],
+  ['weetbix|weet bix|weet-bix|wheat biscuits','F001849',17], ['cornflakes|corn flakes|cereal','F001701',30,{cup:30,bowl:40}],
+  ['milk|full cream milk|whole milk','F005634',258,{cup:258,glass:258,splash:30,dash:30}],
+  ['skim milk|skinny milk','F005637',258,{cup:258,glass:258,splash:30}], ['light milk|lite milk|low fat milk','F005614',258,{cup:258,glass:258,splash:30}],
+  ['soy milk','F008720',250,{cup:250,glass:250}], ['oat milk','F011006',250,{cup:250,glass:250}], ['almond milk','F009824',250,{cup:250,glass:250}],
+  ['yoghurt|yogurt|greek yoghurt|greek yogurt|natural yoghurt','F009694',170,{cup:250,tub:170,tbsp:20}],
+  ['cheese|cheddar|cheddar cheese','F002414',20,{slice:20,cup:110}], ['cottage cheese','F002435',100,{cup:225,tbsp:25}],
+  ['feta','F002452',30], ['mozzarella','F002472',30], ['parmesan','F002478',10,{tbsp:5}], ['cream cheese','F002444',20,{tbsp:20}],
+  ['butter','F001973',10,{tsp:5,tbsp:14}], ['peanut butter','F006579',20,{tbsp:20,tsp:7}], ['honey','F004380',21,{tsp:7,tbsp:21}],
+  ['jam','F004600',20,{tbsp:20,tsp:7}], ['vegemite','F008785',5,{tsp:5}],
+  ['rice|white rice','F007661',190,{cup:190,bowl:250}], ['brown rice','F007641',190,{cup:190,bowl:250}], ['fried rice','F007666',250,{cup:170}],
+  ['pasta|spaghetti|penne','F006456',220,{cup:160,bowl:250}], ['noodles|noodle','F006048',200,{cup:160}],
+  ['quinoa','F007596',185,{cup:185}], ['couscous','F003235',160,{cup:160}],
+  ['potato|potatoes','F007245',150], ['sweet potato','F009033',150], ['hot chips|fries|chips','F007235',150],
+  ['crisps|potato chips|packet of chips','F007193',45],
+  ['chicken|chicken breast','F002593',150], ['chicken thigh|chicken thighs','F002804',120], ['chicken mince','F009831',100],
+  ['beef mince|mince','F000679',100], ['steak|sirloin|sirloin steak','F000809',200], ['rump|rump steak','F000738',200],
+  ['lamb|lamb chop|lamb chops','F004898',80], ['lamb roast|roast lamb','F005014',150],
+  ['pork|pork chop|pork chops','F007017',150], ['bacon','F000227',25,{rasher:25}], ['ham','F004299',15,{slice:15}],
+  ['sausage|sausages|snag|snags','F008107',60], ['salami','F007818',10,{slice:10}], ['chorizo','F008125',60],
+  ['salmon','F007826',150], ['tuna|tin of tuna|canned tuna','F009300',95,{can:95}], ['barramundi|fish|white fish','F000385',150],
+  ['battered fish|fish and chips','F003950',150], ['prawns|prawn','F007421',100], ['turkey','F009306',100], ['kangaroo','F004786',150],
+  ['tofu','F009176',100], ['lentils|lentil','F005177',200,{cup:200}], ['chickpeas|chickpea','F002880',160,{cup:160,can:240}],
+  ['baked beans','F000243',220,{can:220,cup:250}], ['hummus|hommus','F003539',20,{tbsp:20}],
+  ['broccoli','F001900',90,{cup:90}], ['carrot|carrots','F002276',80], ['spinach','F008749',30,{cup:30,handful:30}],
+  ['lettuce|salad|salad leaves|mixed leaves','F005191',40,{cup:40,handful:30,bowl:80}], ['tomato|tomatoes','F009193',120],
+  ['cherry tomatoes|cherry tomato','F009190',15], ['cucumber','F003321',130], ['onion','F006225',150], ['capsicum','F002247',150],
+  ['mushroom|mushrooms','F005946',70,{cup:70}], ['corn|corn cob|sweetcorn','F003200',100], ['peas','F006538',150,{cup:150}],
+  ['green beans|beans','F000430',120,{cup:120}], ['pumpkin','F007533',150,{cup:150}], ['zucchini','F009775',200],
+  ['cauliflower','F002377',120,{cup:120}], ['kale','F004781',20,{cup:20}], ['beetroot','F001010',15,{slice:15}], ['garlic','F004193',4],
+  ['almonds|almond','F006081',30,{handful:30,cup:140}], ['cashews|cashew','F006092',30,{handful:30,cup:140}],
+  ['peanuts|peanut','F006110',30,{handful:30,cup:140}], ['walnuts|walnut','F006116',30,{handful:30,cup:100}],
+  ['nuts|mixed nuts','F006081',30,{handful:30,cup:140}], ['chia|chia seeds','F008209',12,{tbsp:12,tsp:4}],
+  ['olive oil|oil','F006177',14,{tbsp:14,tsp:5}], ['mayo|mayonnaise','F005441',15,{tbsp:15}],
+  ['tomato sauce|ketchup','F008083',20,{tbsp:20}], ['soy sauce','F008065',18,{tbsp:18}], ['cream','F003270',15,{tbsp:15}],
+  ['protein powder|protein shake|whey|scoop of protein','F007493',30,{scoop:30}],
+  ['pizza','F006725',100,{slice:100}], ['burger|hamburger','F004362',220], ['meat pie|pie','F006665',175],
+  ['lasagne|lasagna','F005146',300], ['spaghetti bolognese|spag bol|bolognese','F006393',350],
+  ['chocolate|milk chocolate','F002929',25,{row:25,square:5,bar:50}], ['dark chocolate','F002921',25,{row:25,square:5,bar:50}],
+  ['ice cream','F004508',100,{scoop:50,cup:140}], ['biscuit|biscuits|cookie|cookies','F001215',10],
+  ['rice cracker|rice crackers','F001152',3],
+  ['croissant|croissants','F003305',60], ['muffin|muffins|blueberry muffin','F005877',120], ['scone|scones','F008173',60],
+  ['doughnut|donut|doughnuts|donuts','F003574',75], ['pancake|pancakes','F006298',50], ['sausage roll|sausage rolls','F008098',150],
+  ['spring roll|spring rolls','F008794',60], ['nuggets|nugget|chicken nuggets','F002752',17], ['schnitzel|chicken schnitzel','F009790',180],
+  ['tim tam|tim tams|chocolate biscuit|chocolate biscuits','F001234',18], ['carrot cake|cake','F002100',100,{slice:100}],
+  // Dishes with no single match in the database: the app searches and you pick the closest, or type the numbers in.
+  ['garlic bread','',40,{slice:40}], ['sushi','',200], ['kebab','',400], ['burrito','',400], ['curry','',350], ['smoothie','',400], ['protein bar','',60], ['muesli bar','',30], ['rice cake|rice cakes','F001147',9], ['popcorn','F006844',20,{cup:10}],
+  ['beer|beers|full strength beer|stubby|stubbies|tinny','F000994',375,{can:375,bottle:375,schooner:425,pint:570,pot:285,glass:285}],
+  ['light beer|light beers','F001004',375,{can:375,bottle:375,schooner:425,pint:570,pot:285}],
+  ['mid strength beer|mid beer|mid strength|mid','F001006',375,{can:375,bottle:375,schooner:425,pint:570,pot:285}],
+  ['wine|red wine|red|glass of red|glass of wine','F009571',150,{glass:150,bottle:750}], ['white wine|white|glass of white','F009581',150,{glass:150,bottle:750}],
+  ['cider','F002955',375,{can:375,bottle:375,pint:570}], ['spirits|vodka|gin|rum|whisky|whiskey|bourbon','F000051',30,{shot:30}],
+  ['coffee|flat white|latte|cappuccino','F009796',220,{cup:220}], ['long black|black coffee|americano','F003065',200,{cup:200}],
+  ['espresso|short black','F003041',30], ['tea|cup of tea','F009125',250,{cup:250}],
+  ['orange juice|juice','F004739',250,{glass:250,cup:250}], ['coke|cola|soft drink','F008402',375,{can:375,glass:250,bottle:600}],
+  ['diet coke|coke zero|diet cola','F008404',375,{can:375,glass:250,bottle:600}], ['energy drink|v|red bull','F008424',250,{can:250}],
+  ['water','F009527',250,{glass:250,bottle:600}],
+].map(([w, key, each, u]) => ({w:w.split('|'), key, each, u:u || {}}));
+const UNITS = {g:'g',gram:'g',grams:'g',gm:'g',kg:'kg',ml:'ml',l:'l',litre:'l',liter:'l',cup:'cup',cups:'cup',tbsp:'tbsp',tablespoon:'tbsp',tablespoons:'tbsp',
+  tsp:'tsp',teaspoon:'tsp',teaspoons:'tsp',slice:'slice',slices:'slice',piece:'piece',pieces:'piece',handful:'handful',handfuls:'handful',scoop:'scoop',scoops:'scoop',
+  can:'can',cans:'can',tin:'can',tins:'can',glass:'glass',glasses:'glass',bowl:'bowl',bowls:'bowl',serve:'serve',serving:'serve',servings:'serve',plate:'serve',
+  rasher:'rasher',rashers:'rasher',fillet:'piece',fillets:'piece',clove:'piece',cloves:'piece',schooner:'schooner',schooners:'schooner',pint:'pint',pints:'pint',
+  pot:'pot',pots:'pot',bottle:'bottle',bottles:'bottle',tub:'tub',tubs:'tub',row:'row',rows:'row',square:'square',squares:'square',bar:'bar',bars:'bar',
+  shot:'shot',shots:'shot',packet:'packet',packets:'packet',splash:'splash',dash:'dash'};
+// Assumed grams per unit when a food has no amount of its own for that unit.
+const UNIT_G = {cup:250,tbsp:15,tsp:5,handful:30,scoop:30,can:375,glass:250,bowl:300,rasher:25,schooner:425,pint:570,pot:285,bottle:375,tub:170,row:25,square:5,bar:50,shot:30,packet:45,splash:30,dash:10};
+const QWORDS = {a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,couple:2,few:3,dozen:12,half:0.5,quarter:0.25};
+const STOP = new Set(['of','the','some','my','bit','little','and','with','on','in','plus','x']);
+const sing = w => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
+// Breaks "2 eggs, 2 slices wholemeal toast and half an avocado" into foods with amounts.
+function parseMeal(text){
+  return String(text).toLowerCase().replace(/½/g, ' 1/2 ').replace(/¼/g, ' 1/4 ')
+    .split(/,|;|\n|\+|&|\band\b|\bwith\b|\bthen\b/).map(x => x.trim()).filter(Boolean).map(chunk => {
+      let qty = null, unit = null;
+      let t = chunk.replace(/(\d+(?:\.\d+)?)\s*(g|gm|grams?|kg|ml|l)\b/, (m, n, u) => { qty = Number(n); unit = UNITS[u] || u; return ' '; });
+      t = t.replace(/\bx\s*(\d+(?:\.\d+)?)\b|\b(\d+(?:\.\d+)?)\s*x\b/, (m, a, b) => { qty = (qty || 1) * Number(a || b); return ' '; });
+      const words = t.replace(/[^a-z0-9./\s-]/g, ' ').split(/\s+/).filter(Boolean);
+      const rest = [];
+      for (const w of words) {
+        if (qty === null && /^\d+(\.\d+)?$/.test(w)) { qty = Number(w); continue; }
+        if (qty === null && /^\d+\/\d+$/.test(w)) { const [a, b] = w.split('/').map(Number); qty = b ? a / b : 1; continue; }
+        if (w in QWORDS && (qty === null || w === 'half' || w === 'quarter')) { qty = w === 'half' || w === 'quarter' ? (qty || 1) * QWORDS[w] : QWORDS[w]; continue; }
+        if (unit === null && UNITS[w]) { unit = UNITS[w]; continue; }
+        if (!STOP.has(w)) rest.push(w);
+      }
+      return {chunk, qty:qty === null ? 1 : qty, unit, words:rest};
+    }).filter(x => x.words.length);
+}
+function findAlias(words){
+  const text = ' ' + words.join(' ') + ' ', stext = ' ' + words.map(sing).join(' ') + ' ';
+  let best = null, bestLen = 0;
+  for (const a of ALIASES) for (const w of a.w) {
+    if ((text.includes(' ' + w + ' ') || stext.includes(' ' + w + ' ')) && w.length > bestLen) { best = a; bestLen = w.length; }
+  }
+  return best;
+}
+// Searches the full food list by name when there's no ready match.
+function searchFoods(words, n = 6){
+  const toks = words.map(sing).filter(w => w.length > 2);
+  if (!toks.length) return [];
+  return DB.foods.map(f => {
+    const name = f[1].toLowerCase();
+    let sc = 0;
+    for (const t of toks) { if (new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '')).test(name)) sc += 2; else if (name.includes(t)) sc += 1; if (name.startsWith(t)) sc += 1; }
+    return [sc - name.length / 200, f[0], sc];
+  }).filter(x => x[2] > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]);
+}
+function gramsFor(it, alias){
+  const q = it.qty;
+  if (it.unit === 'g' || it.unit === 'ml') return q;
+  if (it.unit === 'kg' || it.unit === 'l') return q * 1000;
+  if (it.unit && alias && alias.u[it.unit]) return q * alias.u[it.unit];
+  if (it.unit && !['slice','piece','serve'].includes(it.unit) && UNIT_G[it.unit]) return q * UNIT_G[it.unit];
+  return q * (alias ? alias.each : 100);
+}
+function itemMacros(it){
+  const f = DB && DB.byKey.get(it.key);
+  if (!f) return {kcal:0, p:0, c:0, f:0};
+  const k = it.grams / 100;
+  return {kcal:f[2] * k, p:f[3] * k, c:f[4] * k, f:f[5] * k};
+}
+function calcTotals(){
+  const t = {kcal:0, p:0, c:0, f:0};
+  for (const it of draft.items) { const m = itemMacros(it); t.kcal += m.kcal; t.p += m.p; t.c += m.c; t.f += m.f; }
+  return t;
+}
+function syncDraftFromItems(){
+  if (!draft.items.length) return;
+  const t = calcTotals();
+  draft.kcal = String(Math.round(t.kcal)); draft.p = String(Math.round(t.p)); draft.c = String(Math.round(t.c)); draft.f = String(Math.round(t.f));
+}
+async function workOutMacros(){
+  if (!draft.text.trim()) { toast('Type what you ate first'); return; }
+  try { await loadDB(); } catch(e) { toast("Couldn't load the food list. Try again with signal."); return; }
+  draft.items = parseMeal(draft.text).map(it => {
+    const alias = findAlias(it.words);
+    const found = searchFoods(it.words);
+    const cands = [...new Set([alias && alias.key, ...(alias && !alias.key ? [] : found)].filter(Boolean))].slice(0, 8);
+    return {chunk:it.chunk, key:cands[0] || '', cands, grams:Math.round(gramsFor(it, alias))};
+  });
+  syncDraftFromItems();
+  render();
+}
+function calcHTML(){
+  if (!draft.items.length || !DB) return '';
+  const short2 = n => n.length > 46 ? n.slice(0, 44) + '…' : n;
+  const rows = draft.items.map((it, i) => {
+    const m = itemMacros(it);
+    const opts = it.cands.map(k => { const f = DB.byKey.get(k); return `<option value="${esc(k)}"${k === it.key ? ' selected' : ''}>${esc(short2(f[1]))}</option>`; }).join('');
+    return `<tr><td><div class="sm" style="margin-bottom:4px">"${esc(it.chunk)}"</div>
+      ${it.cands.length ? `<select class="isel in" data-i="${i}" style="min-height:44px;font-size:15px;padding:6px 10px">${opts}</select>` : '<span class="sm">Not in the Australian food database (mixed takeaway dishes often aren\'t). Remove it and type the numbers from the menu or packet.</span>'}</td>
+      <td class="n"><input class="ig" data-i="${i}" inputmode="numeric" value="${it.grams}"> g</td>
+      <td class="n" id="im${i}"><b>${Math.round(m.kcal)}</b> kcal<br><span class="sm">P ${Math.round(m.p)} · C ${Math.round(m.c)} · F ${Math.round(m.f)}</span></td>
+      <td class="n"><button class="link" data-act="item-del" data-i="${i}" aria-label="Remove">✕</button></td></tr>`;
+  }).join('');
+  return `<table class="itbl"><tbody>${rows}</tbody></table>
+    <p class="hint">Portions are typical sizes I've assumed, so change the grams to what you actually ate. Values per 100 g are from the Australian Food Composition Database (FSANZ, Release 3). Totals fill in the boxes below.</p>`;
+}
 let draft = {text:'', p:'', c:'', f:'', kcal:'', items:[]};
 let mealSlot = (h => h < 10.5 ? 'breakfast' : h < 15 ? 'lunch' : h < 21 ? 'dinner' : 'snack')(new Date().getHours() + new Date().getMinutes() / 60);
 const m1 = x => (x === null || x === undefined || x === '') ? '–' : Math.round(Number(x));
@@ -779,8 +964,8 @@ function vFood(){
     <h2>What did you eat?</h2>
     <div class="g4" role="group" aria-label="Meal">${SLOTS.map(([id, n]) => `<button class="seg" style="font-size:14px" data-act="slot" data-v="${id}" aria-pressed="${mealSlot === id}">${n}</button>`).join('')}</div>
     <textarea id="mealText" class="area" style="margin-top:12px;min-height:96px;font-size:17px" placeholder="e.g. 2 eggs, 2 slices wholemeal toast, half an avocado">${esc(draft.text)}</textarea>
-    ${FOOD_DB.length ? `<button class="ghost" data-act="calc" style="width:100%;margin-top:10px">Work out macros</button><div id="calcOut"></div>`
-      : `<p class="hint">Macros from your description are coming next: they need the official Australian food data. For now, type the numbers below if you know them, or just save what you ate.</p>`}
+    <button class="ghost" data-act="calc" style="width:100%;margin-top:10px">Work out macros</button>
+    <div id="calcOut">${calcHTML()}</div>
     <div class="g4" style="margin-top:12px">
       <div><label for="fK" class="mlab">kcal</label><input id="fK" class="field" style="padding:0 10px;font-size:17px" inputmode="numeric" value="${esc(draft.kcal)}"></div>
       <div><label for="fP" class="mlab">Protein g</label><input id="fP" class="field" style="padding:0 10px;font-size:17px" inputmode="decimal" value="${esc(draft.p)}"></div>
@@ -822,7 +1007,8 @@ function vFood(){
 }
 function addMeal(){
   const n = x => { const v = String(x).replace(',', '.').trim(); return v === '' ? null : Number(v); };
-  const rec = cleanMeal({id:newId(), date:day, slot:mealSlot, text:draft.text.trim(), p:n(draft.p), c:n(draft.c), f:n(draft.f), kcal:n(draft.kcal), items:draft.items, updated:Date.now()});
+  const items = draft.items.map(it => { const f = DB && DB.byKey.get(it.key); const m = itemMacros(it); return {name:f ? f[1] : it.chunk, grams:it.grams, p:+m.p.toFixed(1), c:+m.c.toFixed(1), f:+m.f.toFixed(1), kcal:Math.round(m.kcal)}; });
+  const rec = cleanMeal({id:newId(), date:day, slot:mealSlot, text:draft.text.trim(), p:n(draft.p), c:n(draft.c), f:n(draft.f), kcal:n(draft.kcal), items, updated:Date.now()});
   if (!rec.text && rec.p === null && rec.c === null && rec.f === null && rec.kcal === null) { toast('Describe what you ate first'); return; }
   S.meals.push(rec); save();
   draft = {text:'', p:'', c:'', f:'', kcal:'', items:[]};
@@ -1151,6 +1337,8 @@ document.addEventListener('click', e => {
     });
   }
   else if (a === 'slot') { mealSlot = b.dataset.v; render(); }
+  else if (a === 'calc') workOutMacros();
+  else if (a === 'item-del') { draft.items.splice(Number(b.dataset.i), 1); if (draft.items.length) syncDraftFromItems(); else draft.kcal = draft.p = draft.c = draft.f = ''; render(); }
   else if (a === 'meal-add') addMeal();
   else if (a === 'meal-del') {
     if (!armed.has(id)) { armed.clear(); armed.add(id); render(); return; }
@@ -1179,12 +1367,26 @@ document.addEventListener('click', e => {
   else if (a === 'race-edit') { $('rDate').value = raceDay(); $('rOfficial').checked = !!S.settings.raceOfficial; $('rd').showModal(); }
 });
 
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.classList && t.classList.contains('isel')) { const it = draft.items[Number(t.dataset.i)]; if (it) { it.key = t.value; syncDraftFromItems(); render(); } }
+});
 // Typing: saved straight away, without redrawing the screen (so the keyboard stays open).
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.closest('dialog')) return;
   if (t.id === 'pred') setCheckin({pred: String(t.value).replace(',', '.').trim()});
   else if (t.id === 'mealText') draft.text = t.value;
+  else if (t.classList.contains('ig')) {
+    const it = draft.items[Number(t.dataset.i)];
+    if (it) {
+      it.grams = Math.max(0, Number(String(t.value).replace(',', '.')) || 0);
+      const m = itemMacros(it), cell = $('im' + t.dataset.i);
+      if (cell) cell.innerHTML = `<b>${Math.round(m.kcal)}</b> kcal<br><span class="sm">P ${Math.round(m.p)} · C ${Math.round(m.c)} · F ${Math.round(m.f)}</span>`;
+      syncDraftFromItems();
+      for (const [id, k] of [['fK','kcal'], ['fP','p'], ['fC','c'], ['fF','f']]) if ($(id)) $(id).value = draft[k];
+    }
+  }
   else if (['fP','fC','fF','fK'].includes(t.id)) draft[{fP:'p', fC:'c', fF:'f', fK:'kcal'}[t.id]] = t.value;
   else if (t.id === 'meal') setFood({meal: t.value});
   else if (['mp','mc','mf','mk'].includes(t.id)) {
