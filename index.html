@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Run It</title>
 <meta name="claude:search" content="A dark, phone-first Ironman training app with a bottom tab bar: Today, Week, Log, Benchmarks and Race. You fill in a quick daily check-in, log and plan swim, bike, run and gym sessions, tick them off in a weekly view, and track benchmark times, weight and macros. On a Mac, a Mac Sundays tab shows weekly charts for the Sunday review. Everything is saved on the device and moves between devices with export and import files.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- These lines let you add it to your iPhone Home Screen like an app -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,6 +24,9 @@
 /* Fast taps: stops a quick double tap from zooming the screen (pinch to zoom still works),
    removes the grey tap flash, and stops buttons selecting their text when tapped fast. */
 html,body,*{touch-action:manipulation}
+/* Small tap buttons ignore all gestures (taps still work), so fast taps can't zoom.
+   Big rows and cards keep normal touch so you can still scroll by swiping on them. */
+.tab,.chip,.seg,.dot,.tick,.step,.ib,.sg label{touch-action:none}
 html{-webkit-text-size-adjust:100%}
 button,.tab,.chip,.seg,.dot,.tick,.step,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -59,7 +62,7 @@ header h1{margin:0;font-size:30px;line-height:1.1}
 <div id="notice" class="hide"></div>
 <header class="wrap" id="hd">
   <h1 id="hTitle">Today</h1>
-  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span></div>
+  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v9</span></div>
   <div class="sub" id="hSub"></div>
   <p id="hKcal" class="hide"></p>
 </header>
@@ -292,7 +295,7 @@ textarea.in{min-height:72px;resize:vertical}
    - It does no training calculations (zones, loads, calories from macros).
      Any added later must come from cited research, noted here. */
 
-const APP_VERSION = '8 (18 Dec)';  // shown at the bottom of Today, so you can see which copy you're on
+const APP_VERSION = '9';  // shown at the bottom of Today, so you can see which copy you're on
 const KEY = 'runit.v1';               // where data is saved in this browser (kept from the first version)
 const EST_RACE = '2028-09-17';        // estimate until the official date is set
 const SPORTS = [
@@ -1269,6 +1272,8 @@ document.addEventListener('touchend', e => {
   if (el) el.click();
 }, {passive:false});
 document.addEventListener('dblclick', e => e.preventDefault());
+// Pinch-zoom off too (iPhone gesture events), so the screen never zooms.
+for (const g of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(g, e => e.preventDefault(), {passive:false});
 
 /* ---------- start ---------- */
 // Offline support: on its real web address, keep a copy of the app on the device (see sw.js).
