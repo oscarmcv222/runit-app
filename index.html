@@ -62,7 +62,7 @@ header h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing
 <div id="notice" class="hide"></div>
 <header class="wrap" id="hd">
   <h1 id="hTitle">Today</h1>
-  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v14</span></div>
+  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v15</span></div>
   <div class="sub" id="hSub"></div>
   <p id="hKcal" class="hide"></p>
 </header>
@@ -377,7 +377,7 @@ textarea.in{min-height:72px;resize:vertical}
    - It does no training calculations (zones, loads, calories from macros).
      Any added later must come from cited research, noted here. */
 
-const APP_VERSION = '14';  // shown at the bottom of Today, so you can see which copy you're on
+const APP_VERSION = '15';  // shown at the bottom of Today, so you can see which copy you're on
 const KEY = 'runit.v1';               // where data is saved in this browser (kept from the first version)
 const EST_RACE = '2028-09-17';        // estimate until the official date is set
 const SPORTS = [
@@ -491,11 +491,14 @@ const dict = (x, f) => { const o = {}; for (const r of list(x)) { const c = f(r)
 
 /* ---------- sleep, as Garmin shows it ----------
    You type the sleep time and sleep score from Garmin Connect. The app only records them. */
+// Imported Garmin nights also carry bedtime, wake time, resting heart rate and HRV.
 function cleanSleep(r){
   if (!r || !isDay(r.date)) return null;
-  const mins = num(r.mins, 0, 1440), score = num(r.score, 0, 100);
-  if (mins === null && score === null && !r.deleted) return null;
+  const mins = num(r.mins, 0, 1440), score = num(r.score, 0, 100), rhr = num(r.rhr, 20, 250), hrv = num(r.hrv, 1, 300);
+  if (mins === null && score === null && rhr === null && hrv === null && !r.deleted) return null;
+  const tm = x => /^\d{2}:\d{2}$/.test(x || '') ? x : '';
   return {date:r.date, mins:mins === null ? null : Math.round(mins), score:score === null ? null : Math.round(score),
+    bed:tm(r.bed), wake:tm(r.wake), rhr:rhr === null ? null : Math.round(rhr), hrv:hrv === null ? null : Math.round(hrv),
     note:String(r.note || '').slice(0, 300), updated:stamp(r), deleted:!!r.deleted};
 }
 
@@ -1217,14 +1220,14 @@ const sleepOn = d => { const r = S.sleep[d]; return r && !r.deleted ? r : null; 
 const hm = m => m === null || m === undefined ? '–' : `${Math.floor(m / 60)}h ${pad(Math.round(m % 60))}m`;
 function sleepAvg(end, n){
   const l = [...Array(n)].map((_, i) => sleepOn(addDays(end, -i))).filter(Boolean);
-  const avg = k => { const v = l.map(r => r[k]).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-  return {mins:avg('mins'), score:avg('score'), n:l.length};
+  const avg = k => { const v = l.map(r => r[k]).filter(x => x !== null && x !== undefined); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  return {mins:avg('mins'), score:avg('score'), rhr:avg('rhr'), hrv:avg('hrv'), n:l.filter(r => r.mins !== null).length};
 }
 function vSleep(){
   const r = sleepOn(day) || {};
   const a = sleepAvg(day, 7), b = sleepAvg(addDays(day, -7), 7);
-  const hist = Object.values(S.sleep).filter(x => !x.deleted).sort((x, y) => y.date.localeCompare(x.date)).map(x => `<div class="hl">
-      <span><b>${hm(x.mins)}</b>${x.score !== null ? ` · score <b>${x.score}</b>` : ''} <span class="mut">${esc(short(x.date))}</span></span>
+  const hist = Object.values(S.sleep).filter(x => !x.deleted && (x.mins !== null || x.score !== null)).sort((x, y) => y.date.localeCompare(x.date)).slice(0, 60).map(x => `<div class="hl">
+      <span><b>${hm(x.mins)}</b>${x.score !== null ? ` · score <b>${x.score}</b>` : ''} <span class="mut">${esc(short(x.date))}${x.bed && x.wake ? ` · ${x.bed}–${x.wake}` : ''}${x.rhr ? ` · RHR ${x.rhr}` : ''}${x.hrv ? ` · HRV ${x.hrv}` : ''}</span></span>
       <button class="link" data-act="sleep-del" data-id="${esc(x.date)}">${armed.has('s-' + x.date) ? 'Tap again to delete' : 'Delete'}</button></div>`).join('');
   return `
   <section class="card">
@@ -1246,15 +1249,23 @@ function vSleep(){
     <div class="tiles">
       <div class="tile"><span class="tl">Average sleep</span><span class="num tv">${a.mins === null ? '–' : hm(a.mins)}</span><span class="td">${b.mins === null ? `${a.n} of 7 nights recorded` : `week before: ${hm(b.mins)}`}</span></div>
       <div class="tile"><span class="tl">Average score</span><span class="num tv">${a.score === null ? '–' : Math.round(a.score)}</span><span class="td">${b.score === null ? 'Garmin sleep score' : `week before: ${Math.round(b.score)}`}</span></div>
+      <div class="tile"><span class="tl">Resting heart rate</span><span class="num tv">${a.rhr === null ? '–' : Math.round(a.rhr)}</span><span class="td">${a.rhr === null ? 'from Garmin imports' : `bpm${b.rhr === null ? '' : ` · week before: ${Math.round(b.rhr)}`}`}</span></div>
+      <div class="tile"><span class="tl">HRV (overnight)</span><span class="num tv">${a.hrv === null ? '–' : Math.round(a.hrv)}</span><span class="td">${a.hrv === null ? 'from Garmin imports' : `ms${b.hrv === null ? '' : ` · week before: ${Math.round(b.hrv)}`}`}</span></div>
     </div>
+    <p class="hint">Averages of what's recorded. Resting heart rate and HRV come from Garmin imports.</p>
   </section>
   <section class="card">
     <h2>Sleep time, last 14 nights</h2>
     <svg id="slbars" class="chart" role="img" aria-label="Bars of hours slept each night for the last 14 nights"></svg>
     <h2 style="margin-top:18px">Sleep score, last 14 nights</h2>
     <svg id="slscore" class="chart" role="img" aria-label="Line of Garmin sleep score each night for the last 14 nights"></svg>
-    <p class="hint">As you entered them. No targets, no judgement.</p>
-    ${hist ? `<details><summary>All nights</summary>${hist}</details>` : ''}
+    <p class="hint">As entered or imported from Garmin. No targets, no judgement.</p>
+    ${hist ? `<details><summary>Recent nights (last 60)</summary>${hist}</details>` : ''}
+  </section>
+  <section class="card">
+    <h2>Average sleep by month</h2>
+    <p class="hint lead">The last 12 months, nights with a sleep time only.</p>
+    <svg id="slmonth" class="chart" role="img" aria-label="Bars of average sleep time per month for the last 12 months"></svg>
   </section>`;
 }
 function drawSleep(){
@@ -1290,12 +1301,29 @@ function drawSleep(){
     line.setAttribute('viewBox', `0 0 ${W} ${H}`); line.setAttribute('height', H); line.innerHTML = g;
   }
 }
+function drawSleepMonths(){
+  const svg = $('slmonth'); if (!svg) return;
+  const W = svg.clientWidth || 360, H = 170, L = 34, R = 6, T = 16, B = 22;
+  const d0 = parseDay(day); const months = [...Array(12)].map((_, i) => { const d = new Date(d0.getFullYear(), d0.getMonth() - 11 + i, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; });
+  const vals = months.map(m => { const v = Object.values(S.sleep).filter(r => !r.deleted && r.mins && r.date.startsWith(m)).map(r => r.mins); return [m, v.length ? v.reduce((a, b) => a + b, 0) / v.length : null, v.length]; });
+  const top = Math.max(8, Math.ceil(Math.max(0, ...vals.map(v => (v[1] || 0) / 60))));
+  const y = h => T + (H - T - B) * (1 - h / top), step = (W - L - R) / 12, bw = Math.max(4, step * 0.6);
+  let g = '';
+  for (const v of [0, Math.round(top / 2), top]) g += `<line x1="${L}" y1="${y(v).toFixed(1)}" x2="${W - R}" y2="${y(v).toFixed(1)}" stroke="#2A2A2A"/>` + txt(L - 6, y(v) + 4, `${v} h`, 'end');
+  vals.forEach(([m, v, n], i) => {
+    const x = L + i * step + (step - bw) / 2;
+    if (v) g += `<rect x="${x.toFixed(1)}" y="${y(v / 60).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(0) - y(v / 60)).toFixed(1)}" rx="3" fill="#eb6263"><title>${esc(fmt(m + '-01', {month:'long', year:'numeric'}))}: ${hm(v)} average over ${n} night${n === 1 ? '' : 's'}</title></rect>`;
+    g += txt(x + bw / 2, H - 6, fmt(m + '-01', {month:'narrow'}), 'middle');
+  });
+  if (!vals.some(v => v[1])) g += txt((L + W - R) / 2, H / 2, 'No sleep times recorded yet', 'middle');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
+}
 function saveSleep(){
   const h = num($('sH').value, 0, 24), m = num($('sM').value, 0, 59), sc = num($('sScore').value, 0, 100);
   const mins = h === null && m === null ? null : (h || 0) * 60 + (m || 0);
   if (mins === null && sc === null) { toast('Type the sleep time or score first'); return; }
   if (String($('sScore').value).trim() && sc === null) { toast('Sleep score is 0 to 100'); return; }
-  S.sleep[day] = cleanSleep({date:day, mins, score:sc, note:$('sNote').value.trim(), updated:Date.now()});
+  S.sleep[day] = cleanSleep(Object.assign({}, sleepOn(day) || {}, {date:day, mins, score:sc, note:$('sNote').value.trim(), updated:Date.now(), deleted:false}));
   save(); render(); toast('Sleep saved');
 }
 
@@ -1738,14 +1766,14 @@ function render(){
   if (view === 'food') { drawWeight(); drawMacros(); }
   if (view === 'sundays' || view === 'home') drawSundays();
   if (view === 'cash') drawCash();
-  if (view === 'sleep') drawSleep();
+  if (view === 'sleep') { drawSleep(); drawSleepMonths(); }
 }
 function go(v){
   if (!TITLES[v]) v = 'home';
   if (v !== view) { view = v; armed.clear(); window.scrollTo(0, 0); }
   render();
 }
-const ro = new ResizeObserver(() => { if (view === 'bench' || view === 'food') drawWeight(); else if (view === 'sundays' || view === 'home') drawSundays(); else if (view === 'cash') drawCash(); else if (view === 'sleep') drawSleep(); });
+const ro = new ResizeObserver(() => { if (view === 'bench' || view === 'food') drawWeight(); else if (view === 'sundays' || view === 'home') drawSundays(); else if (view === 'cash') drawCash(); else if (view === 'sleep') { drawSleep(); drawSleepMonths(); } });
 ro.observe($('main'));
 
 /* ---------- taps ---------- */
@@ -2096,7 +2124,7 @@ function dashboardRows(){
     benchmarks:S.bench.filter(b => !b.deleted && !b.id.startsWith('seed-')).sort(byDate).map(benchRow),
     food:foodDays().map(d => { const t = dayTotals(d); return {date:d, protein_g:t.any ? +t.p.toFixed(1) : '', carbs_g:t.any ? +t.c.toFixed(1) : '', fat_g:t.any ? +t.f.toFixed(1) : '', kcal:t.any ? Math.round(t.kcal) : '', meal_notes:mealsOn(d).map(m => `${SLOTS.find(x => x[0] === m.slot)[1]}: ${m.text}`).concat(S.food[d] && S.food[d].meal ? [S.food[d].meal] : []).join(' | ')}; }),
     weights:S.weights.filter(w => !w.deleted).sort(byDate).map(w => ({date:w.date, weight_kg:w.kg})),
-    sleep:Object.values(S.sleep).filter(r => !r.deleted).sort(byDate).map(r => ({date:r.date, sleep_min:n(r.mins), sleep_score:n(r.score), note:r.note})),
+    sleep:Object.values(S.sleep).filter(r => !r.deleted).sort(byDate).map(r => ({date:r.date, sleep_min:n(r.mins), sleep_score:n(r.score), bedtime:r.bed, wake:r.wake, resting_hr:n(r.rhr), hrv_ms:n(r.hrv), note:r.note})),
     gym:S.lifts.filter(l => !l.deleted).sort(byDate).flatMap(l => l.ex.map(e => ({date:l.date, day:l.day, exercise:(gymEx(e.k) || {name:e.k}).name,
       sets:e.sets.map(x => `${x.kg === null ? '' : x.kg + ' kg x '}${x.reps}`).join(', ')})))
   };
@@ -2152,13 +2180,37 @@ fileIn.addEventListener('change', async e => {
   try { inc = JSON.parse(await f.text()); } catch(err) { toast("That file couldn't be read."); return; }
   if (!inc || inc.app !== 'run-it') { toast("That isn't a Run It export file."); return; }
   let n = 0, k;
-  [S.sessions, k] = mergeArr(S.sessions, inc.sessions, cleanSession); n += k;
+  // Same Garmin activity already in the app under another id (for example one you pasted)?
+  // Fill in its missing time, distance and notes instead of adding it twice.
+  const byG = new Map(S.sessions.filter(x => !x.deleted && x.garmin).map(x => [garminId(x.garmin), x]));
+  const incS = [];
+  for (const r of arr(inc.sessions, cleanSession)) {
+    const mine = r.garmin && byG.get(garminId(r.garmin));
+    if (mine && mine.id !== r.id) {
+      let ch = false;
+      for (const f of ['mins', 'km', 'notes']) if (!mine[f] && r[f]) { mine[f] = r[f]; ch = true; }
+      if (ch) { mine.updated = Date.now(); n++; }
+      continue;
+    }
+    incS.push(r);
+  }
+  [S.sessions, k] = mergeArr(S.sessions, incS, x => x); n += k;
   [S.weights, k] = mergeArr(S.weights, inc.weights, cleanWeight); n += k;
   [S.bench, k] = mergeArr(S.bench, inc.bench, cleanBench); n += k;
   [S.checkins, k] = mergeDict(S.checkins, inc.checkins, cleanCheckin); n += k;
   [S.food, k] = mergeDict(S.food, inc.food, cleanFood); n += k;
   [S.meals, k] = mergeArr(S.meals, inc.meals, cleanMeal); n += k;
-  [S.sleep, k] = mergeDict(S.sleep, inc.sleep, cleanSleep); n += k;
+  // Sleep: the newer entry for a night wins, and any blanks are filled from the other one
+  // (so a night you typed keeps your numbers and still gains Garmin's heart rate, HRV and bedtime).
+  const fillFrom = (a, b) => { let ch = false;
+    for (const f of ['mins', 'score', 'rhr', 'hrv', 'bed', 'wake', 'note']) if ((a[f] === null || a[f] === undefined || a[f] === '') && b[f] !== null && b[f] !== undefined && b[f] !== '') { a[f] = b[f]; ch = true; }
+    return ch; };
+  for (const r of arr(inc.sleep, cleanSleep)) {
+    const cur = S.sleep[r.date];
+    if (!cur) { S.sleep[r.date] = r; n++; }
+    else if (r.updated > cur.updated) { S.sleep[r.date] = r; if (!r.deleted && !cur.deleted) fillFrom(r, cur); n++; }
+    else if (!cur.deleted && !r.deleted && fillFrom(cur, r)) n++;
+  }
   [S.lifts, k] = mergeArr(S.lifts, inc.lifts, cleanLift); n += k;
   if (inc.cash && typeof inc.cash === 'object') {
     const ic = cleanCashState(inc.cash);
