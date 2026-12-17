@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Run It</title>
-<meta name="claude:search" content="A dark, phone-first Ironman training app with a bottom tab bar: Today, Week, Log, Benchmarks and Race. You fill in a quick daily check-in, log and plan swim, bike, run and gym sessions, tick them off in a weekly view, and track benchmark times, weight and macros. On a Mac, a Mac Sundays tab shows weekly charts for the Sunday review. Everything is saved on the device and moves between devices with export and import files.">
+<meta name="claude:search" content="A dark red-and-black Ironman training app for phones. Home shows the race countdown and weekly charts; Today has a quick daily check-in and session logging with Garmin links; Week plans sessions with ticks; Food records what you ate with macros and weight; Log lists sessions with export and import. Everything is saved on the device.">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- These lines let you add it to your iPhone Home Screen like an app -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,8 +30,8 @@ html,body,*{touch-action:manipulation}
 html{-webkit-text-size-adjust:100%}
 button,.tab,.chip,.seg,.dot,.tick,.step,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
-.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{font:17px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,.num{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -48,10 +48,10 @@ button{cursor:pointer}
 .noticed header{padding-top:16px}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;padding-top:calc(24px + env(safe-area-inset-top,0px))}
 .sub,#hKcal{grid-column:1/-1}
-header h1{margin:0;font-size:30px;line-height:1.1}
-.sub{margin:4px 0 0;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+header h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.5px}
+.sub{margin:6px 0 0;font-size:15px;color:var(--mut);display:flex;align-items:center;gap:2px;flex-wrap:wrap}
 .sub b{color:var(--ink);font-weight:600;white-space:nowrap}
-.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--inb);background:var(--card);color:var(--ink);display:inline-grid;place-items:center;padding:0}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--inb);background:var(--card);color:var(--ink);display:inline-grid;place-items:center;padding:0}
 .ib:disabled{opacity:.35;cursor:default}
 .sub .link{min-height:36px}
 #hKcal{margin:2px 0 0;font-size:14px;font-weight:600}
@@ -62,55 +62,55 @@ header h1{margin:0;font-size:30px;line-height:1.1}
 <div id="notice" class="hide"></div>
 <header class="wrap" id="hd">
   <h1 id="hTitle">Today</h1>
-  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v10</span></div>
+  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v11</span></div>
   <div class="sub" id="hSub"></div>
   <p id="hKcal" class="hide"></p>
 </header>
 
 <style>
-main{display:flex;flex-direction:column;gap:16px;padding-top:16px}
-.card{background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:14px}
-.card h2{margin:0 0 12px;font-size:16px;font-weight:600;line-height:22px}
-.lab{display:block;font-size:14px;font-weight:500;line-height:20px;margin-bottom:8px}
-.hint{margin:6px 0 0;font-size:12px;line-height:16px;color:var(--mut)}
-.sm{font-size:12px;color:var(--mut)}
+main{display:flex;flex-direction:column;gap:14px;padding-top:18px}
+.card{background:var(--card);border:1px solid var(--cardb);border-radius:22px;padding:18px}
+.card h2{margin:0 0 14px;font-size:19px;font-weight:600;line-height:24px}
+.lab{display:block;font-size:15px;font-weight:500;line-height:20px;margin-bottom:10px}
+.hint{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--mut)}
+.sm{font-size:13px;color:var(--mut)}
 .dv{height:1px;background:var(--dv);margin:14px 0}
 .uw{position:relative}
 .uw span{position:absolute;right:14px;top:0;height:48px;display:flex;align-items:center;font-size:15px;color:var(--mut)}
-.field{width:100%;height:48px;padding:0 52px 0 14px;font-size:18px;font-weight:500;background:var(--card);border:1px solid var(--inb);border-radius:10px}
+.field{width:100%;height:56px;padding:0 56px 0 16px;font-size:20px;font-weight:500;background:var(--bg);border:1px solid var(--inb);border-radius:14px}
 .area{width:100%;min-height:80px;padding:10px 12px;font-size:16px;line-height:22px;background:var(--card);border:1px solid var(--inb);border-radius:10px;resize:vertical}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.seg,.chip{height:48px;border-radius:10px;border:1px solid var(--inb);background:var(--card);color:var(--ink);font-size:16px;font-weight:500;padding:0}
-.chip{font-size:15px}
+.seg,.chip{height:54px;border-radius:14px;border:1px solid var(--inb);background:var(--card);color:var(--ink);font-size:16px;font-weight:500;padding:0}
+.chip{font-size:16px}
 .seg[aria-pressed="true"]{background:var(--acc);border-color:var(--acc2);color:#fff}
-.step{width:44px;height:44px;border-radius:50%;border:1px solid var(--inb);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.step{width:50px;height:50px;border-radius:50%;border:1px solid var(--inb);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
 .beers{margin-top:12px;height:48px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500}
 .stp{display:flex;align-items:center;gap:4px}
-.bn{width:44px;text-align:center;font-size:22px}
+.bn{width:52px;text-align:center;font-size:28px}
 .nb{width:100%;min-height:48px;background:none;border:0;padding:0;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px}
 .nb small{font-size:12px;color:var(--mut);font-weight:400}
 .nb svg{flex:none;transition:transform .15s}
 .nb[aria-expanded="true"] svg{transform:rotate(180deg)}
 .rr{min-height:44px;display:flex;align-items:center;justify-content:space-between}
-.rr>span{font-size:14px;font-weight:500;width:56px}
+.rr>span{font-size:15px;font-weight:500;width:62px}
 .dots{display:flex}
 .dot{width:44px;height:44px;background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center}
-.dot span{width:36px;height:36px;border-radius:50%;border:1px solid var(--inb);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;background:var(--card)}
+.dot span{width:40px;height:40px;border-radius:50%;border:1px solid var(--inb);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;background:var(--card)}
 .dot[aria-pressed="true"] span{background:var(--acc);border-color:var(--acc2);color:#fff}
 .sr{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0}
 .card .sr{border-top:1px solid var(--dv);margin-top:8px}
 .sr .g{flex:1}
-.st{font-size:15px;font-weight:500;line-height:20px}
-.sd{font-size:13px;line-height:18px;color:var(--mut)}
-.tick{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--inb);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:#fff}
+.st{font-size:17px;font-weight:600;line-height:22px}
+.sd{font-size:14px;line-height:20px;color:var(--mut)}
+.tick{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--inb);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:#fff}
 .tick svg{opacity:0}
 .tick[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
 .tick[aria-pressed="true"] svg{opacity:1}
 .link{background:none;border:0;color:var(--acc2);font-size:14px;font-weight:600;min-height:44px;padding:0 4px}
-.primary,.ghost{height:48px;padding:0 20px;border-radius:10px;font-size:16px;font-weight:600}
+.primary,.ghost{height:54px;padding:0 22px;border-radius:14px;font-size:17px;font-weight:600}
 .primary{border:1px solid var(--acc);background:var(--acc);color:#fff}
 .ghost{border:1px solid var(--acc2);background:var(--card);color:var(--acc2)}
 .primary:disabled{opacity:.4;cursor:default}
@@ -120,7 +120,7 @@ main{display:flex;flex-direction:column;gap:16px;padding-top:16px}
 <main class="wrap" id="main"></main>
 
 <style>
-.day{display:flex;gap:12px;padding:8px 12px;background:var(--card);border:1px solid var(--cardb);border-radius:14px;min-height:64px;align-items:center}
+.day{display:flex;gap:14px;padding:10px 16px;background:var(--card);border:1px solid var(--cardb);border-radius:18px;min-height:64px;align-items:center}
 .day.now{border:2px solid var(--acc2)}
 .dc{width:40px;text-align:center;flex:none}
 .dw{font-size:12px;line-height:16px;color:var(--mut)}
@@ -128,17 +128,17 @@ main{display:flex;flex-direction:column;gap:16px;padding-top:16px}
 .day .g{flex:1}
 .day .sr+.sr{border-top:1px solid var(--dv)}
 .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:0 2px}
-.big .num{font-size:28px}
+.big .num{font-size:36px}
 .tot{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mut);padding:0 2px}
 .tot b{color:var(--ink);font-weight:600}
 .month{font-size:13px;font-weight:600;color:var(--mut);margin:6px 2px 0}
-.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--cardb);border-radius:14px;padding:12px 14px;min-height:60px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--cardb);border-radius:18px;padding:14px 16px;min-height:66px}
 .lr .nt{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lr .dt{font-size:13px;color:var(--mut);text-align:right}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--bg);border:1px solid var(--cardb);border-radius:12px;padding:12px;min-height:96px}
 .tile .tl{font-size:13px;color:var(--mut)}
-.tile .tv{font-size:28px;line-height:1.1}
+.tile .tv{font-size:30px;line-height:1.1}
 .tile .td{font-size:12px;color:var(--mut)}
 details{margin-top:12px}
 summary{cursor:pointer;color:var(--acc2);font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -167,6 +167,20 @@ summary{cursor:pointer;color:var(--acc2);font-size:14px;font-weight:600;min-heig
 .dist div{height:12px;border-radius:6px;background:var(--acc2)}
 .dist b{text-align:right}
 a{color:var(--acc2)}
+.hero{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:0;border-radius:26px;padding:20px 22px 22px;color:#fff;
+  background:radial-gradient(130% 150% at 100% 0%,#FF3B45 0%,#C8141F 32%,#5C0A11 68%,#1A0708 100%);box-shadow:0 10px 30px rgba(200,20,31,.25)}
+.hero .hk{font-size:14px;font-weight:600;opacity:.9}
+.hero .hn{font-size:clamp(92px,30vw,132px);line-height:.9;letter-spacing:-3px;margin-top:6px}
+.hero .hl2{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif}
+.hero .hs{font-size:14px;opacity:.85;margin-top:4px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.q{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--cardb);border-radius:18px;padding:14px;min-height:96px}
+.q .ql{font-size:13px;color:var(--mut)}.q .qv{font:600 24px/1.15 "Space Grotesk",Inter,sans-serif}.q .qs2{font-size:12px;color:var(--mut)}
+.mlist .ml{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--dv)}
+.ml .mt{font-size:16px;font-weight:600}.ml .mx{font-size:14px;color:var(--mut)}
+.itbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.itbl td{padding:8px 4px;border-top:1px solid var(--dv);vertical-align:middle}.itbl td.n{text-align:right;white-space:nowrap}
+.itbl input{width:64px;min-height:40px;border:1px solid var(--inb);border-radius:10px;background:var(--bg);font-size:16px;padding:4px 8px;text-align:right}
 /* Mac Sundays layout */
 body.wide .wrap{max-width:1000px}
 body.wide .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -182,9 +196,10 @@ body.wide .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 </style>
 
 <style>
-nav#tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--cardb);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(18,18,18,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(255,255,255,.07);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav#tabs .wrap{display:flex;padding-left:0;padding-right:0}
-.tab{flex:1;height:64px;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-size:12px;font-weight:500;padding:0}
+.tab{flex:1;height:60px;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:600;padding:0}
+.tab svg{width:27px;height:27px}
 .tab[aria-current="page"]{color:var(--acc2);font-weight:600}
 /* Mac Sundays shows on computers (mouse or trackpad) and wide screens, so the phone keeps five tabs */
 .tab.tab-mac{display:none}
@@ -193,11 +208,11 @@ nav#tabs .wrap{display:flex;padding-left:0;padding-right:0}
 </style>
 <nav id="tabs" aria-label="Main">
   <div class="wrap">
+    <button class="tab" data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button>
     <button class="tab" data-tab="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>Today</button>
     <button class="tab" data-tab="week"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Week</button>
+    <button class="tab" data-tab="food"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7 0 2 1 3 3 3"/></svg>Food</button>
     <button class="tab" data-tab="log"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4 7h.5M4 12h.5M4 17h.5"/></svg>Log</button>
-    <button class="tab" data-tab="bench"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Benchmarks</button>
-    <button class="tab" data-tab="race"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg>Race</button>
     <button class="tab tab-mac" data-tab="sundays"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac Sundays</button>
   </div>
 </nav>
@@ -205,16 +220,16 @@ nav#tabs .wrap{display:flex;padding-left:0;padding-right:0}
 <style>
 dialog{border:1px solid var(--cardb);border-radius:20px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog form{padding:20px}
-dialog h3{font:600 26px/1.1 "Space Grotesk",Inter,sans-serif;margin:0 0 14px}
+dialog form{padding:22px}
+dialog h3{font:700 30px/1.1 "Space Grotesk",Inter,sans-serif;margin:0 0 16px}
 .f{margin-bottom:16px}
 .f>label,.f>.l{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-bottom:6px}
 .sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .sg input{position:absolute;opacity:0;pointer-events:none}
-.sg label{display:grid;place-items:center;min-height:44px;border-radius:10px;border:1px solid var(--inb);background:var(--card);font-size:14px;font-weight:500;text-align:center;padding:2px}
+.sg label{display:grid;place-items:center;min-height:50px;border-radius:12px;border:1px solid var(--inb);background:var(--card);font-size:15px;font-weight:500;text-align:center;padding:2px}
 .sg input:checked+label{background:var(--acc);border-color:var(--acc2);color:#fff}
 .sg input:focus-visible+label{outline:2px solid var(--acc2)}
-.in{width:100%;min-height:48px;font-size:16px;border:1px solid var(--inb);border-radius:10px;padding:8px 12px;background:var(--card)}
+.in{width:100%;min-height:54px;font-size:17px;border:1px solid var(--inb);border-radius:14px;padding:10px 14px;background:var(--card)}
 .dur{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}
 textarea.in{min-height:72px;resize:vertical}
 .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
@@ -302,7 +317,7 @@ textarea.in{min-height:72px;resize:vertical}
    - It does no training calculations (zones, loads, calories from macros).
      Any added later must come from cited research, noted here. */
 
-const APP_VERSION = '10';  // shown at the bottom of Today, so you can see which copy you're on
+const APP_VERSION = '11';  // shown at the bottom of Today, so you can see which copy you're on
 const KEY = 'runit.v1';               // where data is saved in this browser (kept from the first version)
 const EST_RACE = '2028-09-17';        // estimate until the official date is set
 const SPORTS = [
@@ -389,6 +404,15 @@ function cleanFood(r){
   return {date:r.date, p:num(r.p,0,2000), c:num(r.c,0,3000), f:num(r.f,0,1000), kcal:num(r.kcal,0,20000),
     meal:String(r.meal || '').slice(0,4000), updated:stamp(r)};
 }
+const SLOTS = [['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['snack','Snack']];
+// One meal you described, with macros if you typed them or the app worked them out.
+function cleanMeal(r){
+  if (!r || typeof r.id !== 'string' || !isDay(r.date)) return null;
+  const items = Array.isArray(r.items) ? r.items.slice(0, 30).map(it => ({name:String(it && it.name || '').slice(0, 80),
+    grams:num(it && it.grams, 0, 5000), p:num(it && it.p, 0, 2000), c:num(it && it.c, 0, 3000), f:num(it && it.f, 0, 1000), kcal:num(it && it.kcal, 0, 20000)})) : [];
+  return {id:r.id.slice(0, 64), date:r.date, slot:SLOTS.some(x => x[0] === r.slot) ? r.slot : 'snack', text:String(r.text || '').slice(0, 1000),
+    p:num(r.p, 0, 2000), c:num(r.c, 0, 3000), f:num(r.f, 0, 1000), kcal:num(r.kcal, 0, 20000), items, updated:stamp(r), deleted:!!r.deleted};
+}
 function cleanWeight(r){
   if (!r || typeof r.id !== 'string' || !isDay(r.date)) return null;
   const kg = num(r.kg, 20, 400);
@@ -408,7 +432,7 @@ const dict = (x, f) => { const o = {}; for (const r of list(x)) { const c = f(r)
 /* ---------- saving and loading ---------- */
 let canSave = true;
 function blank(){
-  return {v:2, sessions:[], checkins:{}, food:{}, weights:[], bench:[],
+  return {v:2, sessions:[], checkins:{}, food:{}, meals:[], weights:[], bench:[],
     settings:{raceDate:EST_RACE, raceOfficial:false, updated:0}, lastExport:0, seeded:false};
 }
 function load(){
@@ -417,7 +441,7 @@ function load(){
     if (!raw) return blank();
     const d = JSON.parse(raw), b = blank();
     return {v:2, sessions:arr(d.sessions, cleanSession), checkins:dict(d.checkins, cleanCheckin),
-      food:dict(d.food, cleanFood), weights:arr(d.weights, cleanWeight), bench:arr(d.bench, cleanBench),
+      food:dict(d.food, cleanFood), meals:arr(d.meals, cleanMeal), weights:arr(d.weights, cleanWeight), bench:arr(d.bench, cleanBench),
       settings:Object.assign(b.settings, d.settings || {}), lastExport:Number(d.lastExport) || 0, seeded:!!d.seeded};
   } catch(e) { canSave = false; return blank(); }
 }
@@ -457,7 +481,7 @@ let toastT;
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 
 /* ---------- what's on screen ---------- */
-let view = 'today';
+let view = 'home';
 let day = today();                 // the day shown on Today and Benchmarks
 let weekOf = weekStart(today());   // the Monday shown on Week
 let ratingsOpen = false;
@@ -486,7 +510,7 @@ function daysToRace(){
 function raceDay(){ return isDay(S.settings.raceDate) ? S.settings.raceDate : EST_RACE; }
 
 /* ---------- header ---------- */
-const TITLES = {today:'Today', week:'Week', log:'Log', bench:'Benchmarks', race:'Race', sundays:'Mac Sundays'};
+const TITLES = {home:'Home', today:'Today', week:'Week', food:'Food', log:'Log', bench:'Benchmarks', race:'Race', sundays:'Mac Sundays'};
 function stepper(label, act, nextOff){
   return `<button class="ib" data-act="${act}" data-n="-1" aria-label="Previous">${PREV}</button>
     <b style="padding:0 6px">${esc(label)}</b>
@@ -495,10 +519,10 @@ function stepper(label, act, nextOff){
 function renderHeader(){
   $('hTitle').textContent = TITLES[view];
   let sub = '';
-  if (view === 'today' || view === 'bench') {
+  if (view === 'today' || view === 'bench' || view === 'food') {
     sub = stepper(fmt(day, {weekday:'long', day:'numeric', month:'long'}), 'day', day >= today());
     if (day !== today()) sub += `<button class="link" data-act="today">Back to today</button>`;
-  } else if (view === 'week' || view === 'sundays') {
+  } else if (view === 'week' || view === 'sundays' || view === 'home') {
     const end = addDays(weekOf, 6);
     sub = stepper(`${fmt(weekOf, {weekday:'short', day:'numeric'})} to ${fmt(end, {weekday:'short', day:'numeric', month:'long'})}`, 'week', false);
     if (weekOf !== weekStart(today())) sub += `<button class="link" data-act="thisweek">This week</button>`;
@@ -688,38 +712,28 @@ function vBench(){
     <div class="axis"><span id="wa0"></span><span id="wa1"></span></div>
     ${whist ? `<details><summary>All entries</summary>${whist}</details>` : ''}
   </section>
-
-  <section class="card">
-    <h2>Describe a meal</h2>
-    <label for="meal" class="sm" style="display:block;margin-bottom:4px">What did you eat on ${esc(short(day))}?</label>
-    <textarea id="meal" class="area">${esc(f.meal || '')}</textarea>
-    <p class="hint">Saved as you type. The app can't work out macros from a description on its own, because that needs a food database. Type the numbers below, or share an export with Claude.</p>
-  </section>
-
-  <section class="card">
-    <h2>Macros for ${esc(short(day))}</h2>
-    <div class="g3">
-      <div><label for="mp" class="mlab">Protein</label><div class="uw"><input id="mp" class="field" inputmode="decimal" value="${v(f.p)}"><span>g</span></div></div>
-      <div><label for="mc" class="mlab">Carbs</label><div class="uw"><input id="mc" class="field" inputmode="decimal" value="${v(f.c)}"><span>g</span></div></div>
-      <div><label for="mf" class="mlab">Fat</label><div class="uw"><input id="mf" class="field" inputmode="decimal" value="${v(f.f)}"><span>g</span></div></div>
-    </div>
-    <div style="margin-top:12px"><label for="mk" class="mlab">Calories</label><div class="uw"><input id="mk" class="field" inputmode="numeric" value="${v(f.kcal)}"><span>kcal</span></div></div>
-    <div class="hrow" style="margin-top:14px"><span class="sm">Grams per day, last 7 days</span>
-      <span class="leg"><span><i class="cp"></i>Protein</span><span><i class="cc"></i>Carbs</span><span><i class="cf"></i>Fat</span></span></div>
-    <div id="mchart"></div>
-    <p class="hint">Recorded as you type them. The app doesn't calculate them or set targets.</p>
-  </section>`;
+`;
 }
 function setFood(patch){
   const base = {date:day, p:null, c:null, f:null, kcal:null, meal:''};
   S.food[day] = cleanFood(Object.assign(base, S.food[day] || {}, patch, {date:day, updated:Date.now()}));
   save();
 }
-// 7-day bar chart of protein, carbs and fat (grams as typed).
+const mealsOn = d => S.meals.filter(m => !m.deleted && m.date === d).sort((a, b) => SLOTS.findIndex(x => x[0] === a.slot) - SLOTS.findIndex(x => x[0] === b.slot) || a.updated - b.updated);
+// A day's totals: your meals added up, plus any day totals typed in the earlier version.
+function dayTotals(d){
+  const t = {p:0, c:0, f:0, kcal:0, any:false};
+  const add = x => { for (const k of ['p','c','f','kcal']) if (x[k] !== null && x[k] !== undefined) { t[k] += Number(x[k]); t.any = true; } };
+  mealsOn(d).forEach(add);
+  if (S.food[d]) add(S.food[d]);
+  return t;
+}
+const foodDays = () => [...new Set(S.meals.filter(m => !m.deleted).map(m => m.date).concat(Object.keys(S.food)))].sort();
+// 7-day bar chart of protein, carbs and fat (grams as recorded).
 function drawMacros(){
   const el = $('mchart'); if (!el) return;
   const days = [...Array(7)].map((_, i) => addDays(day, i - 6));
-  const vals = days.map(d => S.food[d] || {});
+  const vals = days.map(d => dayTotals(d));
   const max = Math.max(100, ...vals.flatMap(f => [f.p || 0, f.c || 0, f.f || 0]));
   const h = g => `${Math.round((g || 0) / max * 100)}%`;
   el.innerHTML = `<div class="bars">${vals.map(f => `<div style="height:100%"><i class="cp" style="height:${h(f.p)}"></i><i class="cc" style="height:${h(f.c)}"></i><i class="cf" style="height:${h(f.f)}"></i></div>`).join('')}</div>
@@ -742,6 +756,100 @@ function drawWeight(){
   const line = pts.map(p => `${x(p.date).toFixed(1)},${y(p.kg).toFixed(1)}`).join(' ');
   svg.innerHTML = grid + `<polyline points="${line}" fill="none" stroke="#eb6263" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
     pts.map((p, i) => `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.kg).toFixed(1)}" r="${i === pts.length - 1 ? 5 : 3}" fill="#eb6263"/>`).join('');
+}
+
+/* ══════════ FOOD (describe what you ate, macros, weight) ══════════ */
+// The food database (per 100 g, from the official Australian Food Composition Database)
+// is added in the next step. Until then, "Work out macros" is hidden and you can type numbers.
+const FOOD_DB = [];
+let draft = {text:'', p:'', c:'', f:'', kcal:'', items:[]};
+let mealSlot = (h => h < 10.5 ? 'breakfast' : h < 15 ? 'lunch' : h < 21 ? 'dinner' : 'snack')(new Date().getHours() + new Date().getMinutes() / 60);
+const m1 = x => (x === null || x === undefined || x === '') ? '–' : Math.round(Number(x));
+function vFood(){
+  const t = dayTotals(day);
+  const meals = mealsOn(day);
+  const legacy = S.food[day] && (S.food[day].p !== null || S.food[day].c !== null || S.food[day].f !== null || S.food[day].kcal !== null);
+  const ws = S.weights.filter(w => !w.deleted).sort((a, b) => a.date.localeCompare(b.date));
+  const latestW = ws.filter(w => w.date <= day).pop();
+  const thisW = ws.find(w => w.date === day);
+  const whist = ws.slice().reverse().map(w => `<div class="hl"><span><b>${w.kg.toFixed(1)} kg</b> <span class="mut">${esc(short(w.date))}</span></span>
+      <button class="link" data-act="weight-del" data-id="${esc(w.id)}">${armed.has(w.id) ? 'Tap again to delete' : 'Delete'}</button></div>`).join('');
+  return `
+  <section class="card">
+    <h2>What did you eat?</h2>
+    <div class="g4" role="group" aria-label="Meal">${SLOTS.map(([id, n]) => `<button class="seg" style="font-size:14px" data-act="slot" data-v="${id}" aria-pressed="${mealSlot === id}">${n}</button>`).join('')}</div>
+    <textarea id="mealText" class="area" style="margin-top:12px;min-height:96px;font-size:17px" placeholder="e.g. 2 eggs, 2 slices wholemeal toast, half an avocado">${esc(draft.text)}</textarea>
+    ${FOOD_DB.length ? `<button class="ghost" data-act="calc" style="width:100%;margin-top:10px">Work out macros</button><div id="calcOut"></div>`
+      : `<p class="hint">Macros from your description are coming next: they need the official Australian food data. For now, type the numbers below if you know them, or just save what you ate.</p>`}
+    <div class="g4" style="margin-top:12px">
+      <div><label for="fK" class="mlab">kcal</label><input id="fK" class="field" style="padding:0 10px;font-size:17px" inputmode="numeric" value="${esc(draft.kcal)}"></div>
+      <div><label for="fP" class="mlab">Protein g</label><input id="fP" class="field" style="padding:0 10px;font-size:17px" inputmode="decimal" value="${esc(draft.p)}"></div>
+      <div><label for="fC" class="mlab">Carbs g</label><input id="fC" class="field" style="padding:0 10px;font-size:17px" inputmode="decimal" value="${esc(draft.c)}"></div>
+      <div><label for="fF" class="mlab">Fat g</label><input id="fF" class="field" style="padding:0 10px;font-size:17px" inputmode="decimal" value="${esc(draft.f)}"></div>
+    </div>
+    <button class="primary" data-act="meal-add" style="width:100%;margin-top:14px">Add to ${esc(SLOTS.find(x => x[0] === mealSlot)[1].toLowerCase())}</button>
+  </section>
+
+  <section class="card">
+    <div class="hrow"><h2 style="margin:0">Food on ${esc(short(day))}</h2></div>
+    <div class="qs" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px">
+      ${[['kcal', t.kcal, ''], ['Protein', t.p, 'g'], ['Carbs', t.c, 'g'], ['Fat', t.f, 'g']].map(([l, v, u]) => `<div class="q" style="min-height:76px;padding:12px"><span class="ql">${l}</span><span class="qv">${t.any ? Math.round(v) : '–'}${t.any && u ? `<small style="font-size:13px;color:var(--mut)"> ${u}</small>` : ''}</span></div>`).join('')}
+    </div>
+    <div class="mlist">${meals.map(m => `<div class="ml"><div><div class="mt">${esc(SLOTS.find(x => x[0] === m.slot)[1])}</div><div class="mx">${esc(m.text || '(no description)')}</div>
+        <div class="mx">${[m.kcal !== null ? `${m1(m.kcal)} kcal` : '', m.p !== null ? `P ${m1(m.p)} g` : '', m.c !== null ? `C ${m1(m.c)} g` : '', m.f !== null ? `F ${m1(m.f)} g` : ''].filter(Boolean).join(' · ')}</div></div>
+        <button class="link" data-act="meal-del" data-id="${esc(m.id)}">${armed.has(m.id) ? 'Tap again' : 'Delete'}</button></div>`).join('')}
+      ${legacy ? `<div class="ml"><div><div class="mt">Typed day totals</div><div class="mx">${esc(S.food[day].meal || 'From the earlier version')}</div></div></div>` : ''}
+      ${!meals.length && !legacy ? '<p class="hint" style="margin-top:12px">Nothing added for this day yet.</p>' : ''}
+    </div>
+    <div class="hrow" style="margin-top:14px"><span class="sm">Grams per day, last 7 days</span>
+      <span class="leg"><span><i class="cp"></i>Protein</span><span><i class="cc"></i>Carbs</span><span><i class="cf"></i>Fat</span></span></div>
+    <div id="mchart"></div>
+    <p class="hint">Recorded as you enter them. No targets, no judgement.</p>
+  </section>
+
+  <section class="card">
+    <div class="hrow"><h2 style="margin:0">Weight</h2><span class="sm">Past 8 weeks</span></div>
+    <div class="wv"><span class="num">${latestW ? latestW.kg.toFixed(1) : '–'}</span><span class="mut">kg</span></div>
+    <div class="wl">
+      <div class="g"><label for="wt" class="sm" style="display:block;margin-bottom:4px">Weight for ${esc(short(day))}</label>
+        <div class="uw"><input id="wt" class="field" inputmode="decimal" autocomplete="off" value="${thisW ? thisW.kg : ''}" style="padding-right:42px"><span style="right:14px;height:56px">kg</span></div></div>
+      <button class="primary" data-act="weight-log">Log weight</button>
+    </div>
+    <svg id="wchart" role="img" aria-label="Weight over the past 8 weeks"></svg>
+    <div class="axis"><span id="wa0"></span><span id="wa1"></span></div>
+    ${whist ? `<details><summary>All entries</summary>${whist}</details>` : ''}
+  </section>`;
+}
+function addMeal(){
+  const n = x => { const v = String(x).replace(',', '.').trim(); return v === '' ? null : Number(v); };
+  const rec = cleanMeal({id:newId(), date:day, slot:mealSlot, text:draft.text.trim(), p:n(draft.p), c:n(draft.c), f:n(draft.f), kcal:n(draft.kcal), items:draft.items, updated:Date.now()});
+  if (!rec.text && rec.p === null && rec.c === null && rec.f === null && rec.kcal === null) { toast('Describe what you ate first'); return; }
+  S.meals.push(rec); save();
+  draft = {text:'', p:'', c:'', f:'', kcal:'', items:[]};
+  render(); toast('Added');
+}
+
+/* ══════════ HOME (race countdown, today at a glance, the weekly charts) ══════════ */
+function vHome(){
+  const d = daysToRace();
+  const c = S.checkins[today()] || {};
+  const tS = live().filter(s => s.date === today());
+  const tF = dayTotals(today());
+  const ck = [c.pred !== null && c.pred !== undefined ? `${esc(c.pred)} mg` : '', c.alcoholFree === true ? 'AF' : c.alcoholFree === false ? `${c.beers || 0} beers` : ''].filter(Boolean).join(' · ');
+  const dash = vSundays().replace(/<section class="card">\s*<h2>Sunday steps<\/h2>[\s\S]*?<\/section>/, '');
+  return `
+  <button class="hero" data-act="race-edit" aria-label="Change race date">
+    <span class="hk">Ironman Wales</span>
+    <span class="num hn">${Math.max(d, 0)}</span>
+    <span class="hl2">${d > 0 ? (d === 1 ? 'day to go' : 'days to go') : d === 0 ? 'Race day' : 'Race day has passed'}</span>
+    <span class="hs">${d > 0 ? `${Math.floor(d/7)} weeks ${d % 7} days · ` : ''}${esc(fmt(raceDay(), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}${S.settings.raceOfficial ? '' : ' · estimated date'}</span>
+  </button>
+  <div class="qs">
+    <button class="q" data-tab="today"><span class="ql">Check-in</span><span class="qv">${ck ? '✓' : '–'}</span><span class="qs2">${ck || 'Not done yet'}</span></button>
+    <button class="q" data-tab="today"><span class="ql">Training</span><span class="qv">${tS.filter(s => s.status === 'done').length}/${tS.length}</span><span class="qs2">${tS.length ? 'done today' : 'Nothing planned'}</span></button>
+    <button class="q" data-tab="food"><span class="ql">Food</span><span class="qv">${tF.any ? Math.round(tF.kcal) : '–'}</span><span class="qs2">${tF.any ? 'kcal today' : 'Not logged yet'}</span></button>
+  </div>
+  ${dash}`;
 }
 
 /* ══════════ RACE ══════════ */
@@ -994,16 +1102,17 @@ function drawPred(){
 function render(){
   document.body.classList.toggle('wide', view === 'sundays');
   renderHeader();
-  $('main').innerHTML = ({today:vToday, week:vWeek, log:vLog, bench:vBench, race:vRace, sundays:vSundays})[view]();
-  if (view === 'bench') { drawWeight(); drawMacros(); }
-  if (view === 'sundays') drawSundays();
+  $('main').innerHTML = ({home:vHome, today:vToday, week:vWeek, food:vFood, log:vLog, bench:vBench, race:vRace, sundays:vSundays})[view]();
+  if (view === 'bench') drawWeight();
+  if (view === 'food') { drawWeight(); drawMacros(); }
+  if (view === 'sundays' || view === 'home') drawSundays();
 }
 function go(v){
-  if (!TITLES[v]) v = 'today';
+  if (!TITLES[v]) v = 'home';
   if (v !== view) { view = v; armed.clear(); window.scrollTo(0, 0); }
   render();
 }
-const ro = new ResizeObserver(() => { if (view === 'bench') drawWeight(); else if (view === 'sundays') drawSundays(); });
+const ro = new ResizeObserver(() => { if (view === 'bench' || view === 'food') drawWeight(); else if (view === 'sundays' || view === 'home') drawSundays(); });
 ro.observe($('main'));
 
 /* ---------- taps ---------- */
@@ -1013,7 +1122,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b || b.closest('dialog')) return;
   const a = b.dataset.act, n = Number(b.dataset.n), id = b.dataset.id;
-  if (a !== 'bench-del' && a !== 'weight-del') armed.clear();
+  if (a !== 'bench-del' && a !== 'weight-del' && a !== 'meal-del') armed.clear();
   if (a === 'day') { const nd = addDays(day, n); if (nd <= today()) day = nd; render(); }
   else if (a === 'today') { day = today(); render(); }
   else if (a === 'week') { weekOf = addDays(weekOf, 7 * n); render(); }
@@ -1041,6 +1150,14 @@ document.addEventListener('click', e => {
       else $('gInfo').textContent = 'Copy the share from Garmin Connect first (activity › Share › Copy), then tap Paste here.';
     });
   }
+  else if (a === 'slot') { mealSlot = b.dataset.v; render(); }
+  else if (a === 'meal-add') addMeal();
+  else if (a === 'meal-del') {
+    if (!armed.has(id)) { armed.clear(); armed.add(id); render(); return; }
+    const m = S.meals.find(x => x.id === id);
+    if (m) { m.deleted = true; m.updated = Date.now(); save(); }
+    armed.clear(); render(); toast('Deleted');
+  }
   else if (a === 'copyweek') copyWeek();
   else if (a === 'export') exportData();
   else if (a === 'import') $('importFile').click();
@@ -1067,6 +1184,8 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.closest('dialog')) return;
   if (t.id === 'pred') setCheckin({pred: String(t.value).replace(',', '.').trim()});
+  else if (t.id === 'mealText') draft.text = t.value;
+  else if (['fP','fC','fF','fK'].includes(t.id)) draft[{fP:'p', fC:'c', fF:'f', fK:'kcal'}[t.id]] = t.value;
   else if (t.id === 'meal') setFood({meal: t.value});
   else if (['mp','mc','mf','mk'].includes(t.id)) {
     const key = {mp:'p', mc:'c', mf:'f', mk:'kcal'}[t.id];
@@ -1260,13 +1379,13 @@ function dashboardRows(){
       duration_min:s.mins || '', distance_km:s.km ? +s.km.toFixed(3) : '', source:s.garmin ? 'Garmin (linked in Run It)' : 'Run It app',
       garmin_url:s.garmin || ''})),
     benchmarks:S.bench.filter(b => !b.deleted && !b.id.startsWith('seed-')).sort(byDate).map(benchRow),
-    food:Object.values(S.food).sort(byDate).map(f => ({date:f.date, protein_g:n(f.p), carbs_g:n(f.c), fat_g:n(f.f), kcal:n(f.kcal), meal_notes:f.meal})),
+    food:foodDays().map(d => { const t = dayTotals(d); return {date:d, protein_g:t.any ? +t.p.toFixed(1) : '', carbs_g:t.any ? +t.c.toFixed(1) : '', fat_g:t.any ? +t.f.toFixed(1) : '', kcal:t.any ? Math.round(t.kcal) : '', meal_notes:mealsOn(d).map(m => `${SLOTS.find(x => x[0] === m.slot)[1]}: ${m.text}`).concat(S.food[d] && S.food[d].meal ? [S.food[d].meal] : []).join(' | ')}; }),
     weights:S.weights.filter(w => !w.deleted).sort(byDate).map(w => ({date:w.date, weight_kg:w.kg}))
   };
 }
 async function exportData(){
   const data = {app:'run-it', version:2, exported:new Date().toString(), settings:S.settings,
-    sessions:S.sessions, checkins:Object.values(S.checkins), food:Object.values(S.food), weights:S.weights, bench:S.bench,
+    sessions:S.sessions, checkins:Object.values(S.checkins), food:Object.values(S.food), meals:S.meals, weights:S.weights, bench:S.bench,
     for_dashboard:dashboardRows()};
   const text = JSON.stringify(data, null, 1);
   const name = `run-it-${today()}.json`;
@@ -1320,6 +1439,7 @@ fileIn.addEventListener('change', async e => {
   [S.bench, k] = mergeArr(S.bench, inc.bench, cleanBench); n += k;
   [S.checkins, k] = mergeDict(S.checkins, inc.checkins, cleanCheckin); n += k;
   [S.food, k] = mergeDict(S.food, inc.food, cleanFood); n += k;
+  [S.meals, k] = mergeArr(S.meals, inc.meals, cleanMeal); n += k;
   const st = inc.settings || {};
   if ((Number(st.updated) || 0) > (S.settings.updated || 0) && isDay(st.raceDate)) {
     S.settings = {raceDate:st.raceDate, raceOfficial:!!st.raceOfficial, updated:Number(st.updated)}; n++;
@@ -1360,7 +1480,7 @@ if (HOME && 'serviceWorker' in navigator) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && reg) reg.update().catch(() => {}); });
 }
 addEventListener('hashchange', () => go(location.hash.slice(1)));
-go(location.hash.slice(1) || 'today');
+go(location.hash.slice(1) || 'home');
 // Keep dates right if the app stays open past midnight.
 let lastToday = today();
 setInterval(() => { const t = today(); if (t !== lastToday) { if (day === lastToday) day = t; lastToday = t; render(); } }, 60000);
