@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="Run It">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0F1417">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="app-icon-180.png">
+<link rel="icon" type="image/png" href="app-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
@@ -176,9 +177,10 @@ nav#tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-to
 nav#tabs .wrap{display:flex;padding-left:0;padding-right:0}
 .tab{flex:1;height:64px;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-size:12px;font-weight:500;padding:0}
 .tab[aria-current="page"]{color:var(--acc2);font-weight:600}
-/* Mac Sundays only shows on wider screens (your Mac), so the phone keeps five tabs */
+/* Mac Sundays shows on computers (mouse or trackpad) and wide screens, so the phone keeps five tabs */
 .tab.tab-mac{display:none}
-@media (min-width:700px){.tab.tab-mac{display:flex}}
+@media (min-width:700px), (hover:hover) and (pointer:fine){.tab.tab-mac{display:flex}}
+.tab{line-height:1.15;text-align:center}
 </style>
 <nav id="tabs" aria-label="Main">
   <div class="wrap">
