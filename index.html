@@ -10,15 +10,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Run It">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0F1417">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="apple-touch-icon" href="icon-rb-180.png">
 <link rel="icon" type="image/png" href="icon-rb-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
-/* Colours and fonts from your "Ironman Training App - Screens" design */
-:root{color-scheme:dark;--bg:#0F1417;--card:#1A2227;--cardb:#2B363D;--inb:#4A5760;--dv:#2F3A41;--ink:#E8EDF0;--mut:#9AA7B0;--acc:#0F5C6E;--acc2:#6CC4D8;--ok:#3A9A45;--carb:#D58A2B;--fat:#BFD9DF}
+/* Red and black colourway (chosen 18 Dec). Layout and fonts from your "Ironman Training App - Screens" design.
+   Chart colours are a separate checked set so every line and bar stays easy to tell apart. */
+:root{color-scheme:dark;--bg:#0A0A0A;--card:#161616;--cardb:#262626;--inb:#404040;--dv:#2A2A2A;--ink:#F2F2F2;--mut:#A3A3A3;--acc:#C8141F;--acc2:#FF4D55;--ok:#C8141F;--c1:#338ced;--c2:#d28e05;--c3:#00a888}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
@@ -151,9 +152,9 @@ summary{cursor:pointer;color:var(--acc2);font-size:14px;font-weight:600;min-heig
 .bars i{width:9px;border-radius:3px 3px 0 0;display:block}
 .bl{display:flex;justify-content:space-between;margin-top:4px}
 .bl span{flex:1;text-align:center;font-size:12px;color:var(--mut)}
-.cp{background:var(--acc2)}.cc{background:var(--carb)}.cf{background:var(--fat)}
+.cp{background:var(--c1)}.cc{background:var(--c2)}.cf{background:var(--c3)}
 .race .num{font-size:clamp(84px,26vw,120px);line-height:.95}
-.pill{display:inline-block;margin-top:10px;font-size:13px;background:#1F3A42;color:var(--acc2);border-radius:99px;padding:4px 12px}
+.pill{display:inline-block;margin-top:10px;font-size:13px;background:#2A0D10;color:var(--acc2);border-radius:99px;padding:4px 12px}
 .dist{display:grid;grid-template-columns:52px minmax(0,1fr) 72px;gap:10px;align-items:center;min-height:36px;font-size:14px}
 .dist div{height:12px;border-radius:6px;background:var(--acc2)}
 .dist b{text-align:right}
@@ -695,14 +696,14 @@ function drawWeight(){
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   $('wa0').textContent = short(from).replace(/^\w+ /, '');
   $('wa1').textContent = short(day).replace(/^\w+ /, '');
-  const grid = [8, 48, 88].map(y => `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#2F3A41"/>`).join('');
-  if (!pts.length) { svg.innerHTML = grid + `<text x="${W/2}" y="52" fill="#9AA7B0" font-size="13" text-anchor="middle">Log a weight to start the line</text>`; return; }
+  const grid = [8, 48, 88].map(y => `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#2A2A2A"/>`).join('');
+  if (!pts.length) { svg.innerHTML = grid + `<text x="${W/2}" y="52" fill="#A3A3A3" font-size="13" text-anchor="middle">Log a weight to start the line</text>`; return; }
   const kgs = pts.map(p => p.kg), lo = Math.min(...kgs) - 1, hi = Math.max(...kgs) + 1;
   const x = d => 8 + (parseDay(d) - parseDay(from)) / 86400000 / 55 * (W - 16);
   const y = kg => 8 + (hi - kg) / (hi - lo) * 80;
   const line = pts.map(p => `${x(p.date).toFixed(1)},${y(p.kg).toFixed(1)}`).join(' ');
-  svg.innerHTML = grid + `<polyline points="${line}" fill="none" stroke="#6CC4D8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
-    pts.map((p, i) => `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.kg).toFixed(1)}" r="${i === pts.length - 1 ? 5 : 3}" fill="#6CC4D8"/>`).join('');
+  svg.innerHTML = grid + `<polyline points="${line}" fill="none" stroke="#eb6263" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
+    pts.map((p, i) => `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.kg).toFixed(1)}" r="${i === pts.length - 1 ? 5 : 3}" fill="#eb6263"/>`).join('');
 }
 
 /* ══════════ RACE ══════════ */
@@ -735,8 +736,9 @@ function vRace(){
 /* ══════════ MAC SUNDAYS (the weekly dashboard, for the Sunday review on the Mac) ══════════
    Shows only what you recorded: totals, averages and charts. No targets, no advice,
    no training calculations (zones, loads). Hover a bar, slice or dot for its numbers. */
-const SCOL = {swim:'#6CC4D8', bike:'#D58A2B', run:'#3A9A45', walk:'#BFD9DF', gym:'#7C8B95'};
-const RORDER = [['sleep','Sleep','#6CC4D8'], ['food','Food','#D58A2B'], ['energy','Energy','#3A9A45'], ['skin','Skin','#BFD9DF']];
+// Sport colours: checked for colour-blind and normal-vision separation on the dark background.
+const SCOL = {swim:'#338ced', bike:'#d28e05', run:'#00a888', walk:'#9887ef', gym:'#eb6263'};
+const RORDER = [['sleep','Sleep','#eb6263'], ['food','Food','#338ced'], ['energy','Energy','#d28e05'], ['skin','Skin','#00a888']];
 const doneIn = (from, to) => live().filter(s => s.status === 'done' && s.date >= from && s.date <= to);
 const minsOf = (ss, sp) => ss.filter(s => s.sport === sp).reduce((a, s) => a + s.mins, 0);
 const kmOf = (ss, sp) => ss.filter(s => s.sport === sp).reduce((a, s) => a + s.km, 0);
@@ -754,7 +756,7 @@ function weekAvg(ws, k){
   const v = [...Array(7)].map((_, i) => S.checkins[addDays(ws, i)]).filter(c => c && c[k]).map(c => c[k]);
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
-const txt = (x, y, t, anchor = 'start', color = '#9AA7B0') =>
+const txt = (x, y, t, anchor = 'start', color = '#A3A3A3') =>
   `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" fill="${color}" font-size="11" text-anchor="${anchor}">${esc(t)}</text>`;
 const tile = (label, value, sub) =>
   `<div class="tile"><span class="tl">${label}</span><span class="num tv">${value}</span>${sub ? `<span class="td">${sub}</span>` : ''}</div>`;
@@ -870,7 +872,7 @@ function drawBars(){
   const step = (W - L - R) / weeks.length, bw = Math.max(4, step * 0.66);
   const every = Math.max(1, Math.ceil(56 / step));
   let g = '';
-  for (const v of [0, top / 2, top]) g += `<line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="#2F3A41"/>` + txt(L - 6, y(v) + 4, `${+v.toFixed(1)} h`, 'end');
+  for (const v of [0, top / 2, top]) g += `<line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="#2A2A2A"/>` + txt(L - 6, y(v) + 4, `${+v.toFixed(1)} h`, 'end');
   data.forEach((d, i) => {
     const x = L + i * step + (step - bw) / 2;
     const tip = `Week of ${short(d.ws)}: ${d.total.toFixed(1)} h` + d.parts.filter(p => p[1] > 0).map(([sp, h]) => `, ${sp.name} ${h.toFixed(1)} h`).join('');
@@ -882,7 +884,7 @@ function drawBars(){
       acc += h;
     }
     g += `<rect x="${(L + i * step).toFixed(1)}" y="${T}" width="${step.toFixed(1)}" height="${H - T - B}" fill="transparent"/></g>`;
-    if (d.total > 0 && step >= 30) g += txt(x + bw / 2, y(d.total) - 5, d.total.toFixed(1), 'middle', '#E8EDF0');
+    if (d.total > 0 && step >= 30) g += txt(x + bw / 2, y(d.total) - 5, d.total.toFixed(1), 'middle', '#F2F2F2');
     if ((weeks.length - 1 - i) % every === 0) g += txt(x + bw / 2, H - 6, fmt(d.ws, {day:'numeric', month:'short'}), 'middle');
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
@@ -896,14 +898,14 @@ function drawPie(){
   const pc = pcts(all3.map(p => p[2]));
   const parts = all3.map((p, i) => [...p, pc[i]]).filter(p => p[2] > 0);
   const tot = parts.reduce((a, p) => a + p[2], 0), c = 90, r = 86;
-  if (!tot) { svg.innerHTML = `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#2F3A41" stroke-width="2"/>` + txt(c, c + 4, 'Nothing logged yet', 'middle'); return; }
+  if (!tot) { svg.innerHTML = `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#2A2A2A" stroke-width="2"/>` + txt(c, c + 4, 'Nothing logged yet', 'middle'); return; }
   const pt = a => `${(c + r * Math.cos(a)).toFixed(2)},${(c + r * Math.sin(a)).toFixed(2)}`;
   let a0 = -Math.PI / 2, g = '';
   for (const [id, n, m, pct] of parts) {
     const f = m / tot, tip = `<title>${n}: ${hrs(m)} h, ${pct}%</title>`;
     if (f > 0.9999) { g += `<circle cx="${c}" cy="${c}" r="${r}" fill="${SCOL[id]}">${tip}</circle>`; continue; }
     const a1 = a0 + f * 2 * Math.PI;
-    g += `<path d="M${c},${c} L${pt(a0)} A${r},${r} 0 ${f > 0.5 ? 1 : 0} 1 ${pt(a1)} Z" fill="${SCOL[id]}" stroke="#1A2227" stroke-width="2">${tip}</path>`;
+    g += `<path d="M${c},${c} L${pt(a0)} A${r},${r} 0 ${f > 0.5 ? 1 : 0} 1 ${pt(a1)} Z" fill="${SCOL[id]}" stroke="#161616" stroke-width="2">${tip}</path>`;
     a0 = a1;
   }
   svg.innerHTML = g;
@@ -917,7 +919,7 @@ function drawRatings(){
   const x = i => L + (W - L - R) * i / 11, y = v => T + (H - T - B) * (5 - v) / 4;
   const every = Math.max(1, Math.ceil(56 / ((W - L - R) / 11)));
   let g = '', any = false;
-  for (let v = 1; v <= 5; v++) g += `<line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="#2F3A41"/>` + txt(L - 8, y(v) + 4, String(v), 'end');
+  for (let v = 1; v <= 5; v++) g += `<line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="#2A2A2A"/>` + txt(L - 8, y(v) + 4, String(v), 'end');
   weeks.forEach((ws, i) => { if ((11 - i) % every === 0) g += txt(x(i), H - 6, fmt(ws, {day:'numeric', month:'short'}), i === 0 ? 'start' : 'middle'); });
   for (const [k, l, col] of RORDER) {
     const pts = weeks.map((ws, i) => [i, weekAvg(ws, k), ws]).filter(p => p[1] !== null);
@@ -939,13 +941,13 @@ function drawPred(){
   const x = d => L + (W - L - R) * ((parseDay(d) - parseDay(from)) / 86400000) / 55;
   let g = txt(L, H - 6, fmt(from, {day:'numeric', month:'short'})) + txt(W - R, H - 6, fmt(end, {day:'numeric', month:'short'}), 'end');
   if (!pts.length) {
-    g += `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#2F3A41"/>` + txt((L + W - R) / 2, H / 2, 'No doses recorded in these 8 weeks', 'middle');
+    g += `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#2A2A2A"/>` + txt((L + W - R) / 2, H / 2, 'No doses recorded in these 8 weeks', 'middle');
   } else {
     const top = Math.max(5, Math.ceil(Math.max(...pts.map(p => p.pred)) / 5) * 5);
     const y = v => T + (H - T - B) * (1 - v / top);
-    for (const v of [0, top / 2, top]) g += `<line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="#2F3A41"/>` + txt(L - 6, y(v) + 4, `${+v.toFixed(1)} mg`, 'end');
-    g += `<polyline points="${pts.map(p => `${x(p.date).toFixed(1)},${y(p.pred).toFixed(1)}`).join(' ')}" fill="none" stroke="#6CC4D8" stroke-width="2" stroke-linejoin="round"/>`;
-    g += pts.map(p => `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.pred).toFixed(1)}" r="${pts.length > 40 ? 2 : 3.5}" fill="#6CC4D8"><title>${esc(short(p.date))}: ${esc(p.pred)} mg recorded</title></circle>`).join('');
+    for (const v of [0, top / 2, top]) g += `<line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="#2A2A2A"/>` + txt(L - 6, y(v) + 4, `${+v.toFixed(1)} mg`, 'end');
+    g += `<polyline points="${pts.map(p => `${x(p.date).toFixed(1)},${y(p.pred).toFixed(1)}`).join(' ')}" fill="none" stroke="#eb6263" stroke-width="2" stroke-linejoin="round"/>`;
+    g += pts.map(p => `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.pred).toFixed(1)}" r="${pts.length > 40 ? 2 : 3.5}" fill="#eb6263"><title>${esc(short(p.date))}: ${esc(p.pred)} mg recorded</title></circle>`).join('');
   }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
 }
