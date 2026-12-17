@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Run It</title>
 <meta name="claude:search" content="A dark, phone-first Ironman training app with a bottom tab bar: Today, Week, Log, Benchmarks and Race. You fill in a quick daily check-in, log and plan swim, bike, run and gym sessions, tick them off in a weekly view, and track benchmark times, weight and macros. On a Mac, a Mac Sundays tab shows weekly charts for the Sunday review. Everything is saved on the device and moves between devices with export and import files.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <!-- These lines let you add it to your iPhone Home Screen like an app -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1252,6 +1252,22 @@ fileIn.addEventListener('change', async e => {
   save(); render();
   toast(n ? `Imported ${n} new or updated entr${n === 1 ? 'y' : 'ies'}` : 'Nothing new in that file');
 });
+
+/* ---------- fast taps on iPhone ----------
+   iOS zooms in when you tap twice quickly. This catches the second quick tap,
+   stops the zoom, and still counts it as a normal tap (so + + + on beers works).
+   Typing in boxes is left alone. */
+let lastTap = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now(), quick = now - lastTap < 350;
+  lastTap = now;
+  if (!quick || e.touches.length) return;
+  if (e.target.closest('input, textarea, select')) return;
+  e.preventDefault();
+  const el = e.target.closest('button, label, a, summary, [data-act], [data-tab]');
+  if (el) el.click();
+}, {passive:false});
+document.addEventListener('dblclick', e => e.preventDefault());
 
 /* ---------- start ---------- */
 // Offline support: on its real web address, keep a copy of the app on the device (see sw.js).
