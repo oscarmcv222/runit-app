@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Run It</title>
 <meta name="claude:search" content="A dark, phone-first Ironman training app with a bottom tab bar: Today, Week, Log, Benchmarks and Race. You fill in a quick daily check-in, log and plan swim, bike, run and gym sessions, tick them off in a weekly view, and track benchmark times, weight and macros. On a Mac, a Mac Sundays tab shows weekly charts for the Sunday review. Everything is saved on the device and moves between devices with export and import files.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- These lines let you add it to your iPhone Home Screen like an app -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -292,6 +292,7 @@ textarea.in{min-height:72px;resize:vertical}
    - It does no training calculations (zones, loads, calories from macros).
      Any added later must come from cited research, noted here. */
 
+const APP_VERSION = '8 (18 Dec)';  // shown at the bottom of Today, so you can see which copy you're on
 const KEY = 'runit.v1';               // where data is saved in this browser (kept from the first version)
 const EST_RACE = '2028-09-17';        // estimate until the official date is set
 const SPORTS = [
@@ -538,7 +539,7 @@ function vToday(){
     <div class="g5">${SPORTS.map(s => `<button class="chip" data-act="new" data-sport="${s.id}">${s.name}</button>`).join('')}</div>
     ${sess.length ? sess.map(rowHTML).join('') : `<p class="hint" style="margin-top:12px">Nothing logged or planned for this day yet.</p>`}
   </section>
-  <p class="sm" style="margin:0 2px">Run It only records what you enter. It doesn't give advice.</p>`;
+  <p class="sm" style="margin:0 2px">Run It only records what you enter. It doesn't give advice. · Version ${APP_VERSION}</p>`;
 }
 function setCheckin(patch){
   const base = {date:day, pred:null, alcoholFree:null, beers:0, energy:null, sleep:null, skin:null, food:null};
@@ -1259,7 +1260,7 @@ fileIn.addEventListener('change', async e => {
    Typing in boxes is left alone. */
 let lastTap = 0;
 document.addEventListener('touchend', e => {
-  const now = Date.now(), quick = now - lastTap < 350;
+  const now = Date.now(), quick = now - lastTap < 500;
   lastTap = now;
   if (!quick || e.touches.length) return;
   if (e.target.closest('input, textarea, select')) return;
@@ -1271,7 +1272,17 @@ document.addEventListener('dblclick', e => e.preventDefault());
 
 /* ---------- start ---------- */
 // Offline support: on its real web address, keep a copy of the app on the device (see sw.js).
-if (HOME && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// It also checks GitHub for a newer version each time you open the app, and if there is one,
+// reloads once so you're on it straight away. Your entries are already saved, so nothing is lost.
+if (HOME && 'serviceWorker' in navigator) {
+  let reg = null, reloaded = false;
+  const hadOne = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(r => { reg = r; r.update(); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadOne && !reloaded) { reloaded = true; location.reload(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && reg) reg.update().catch(() => {}); });
+}
 addEventListener('hashchange', () => go(location.hash.slice(1)));
 go(location.hash.slice(1) || 'today');
 // Keep dates right if the app stays open past midnight.

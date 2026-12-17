@@ -4,7 +4,7 @@
 // (at the pool, on a ride). Your training and check-in data is NOT in here: it lives
 // in the browser's own storage on the device and never leaves it.
 
-const CACHE = 'run-it-v7';
+const CACHE = 'run-it-v8';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-rb-180.png', './icon-rb-512.png'];
 
 // First visit: save the app's files.
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   // The app page: try the internet first so you get updates, fall back to the saved copy.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req, {cache:'no-store'})   // always ask GitHub for the newest version, so fixes arrive straight away
+      fetch(req.url, {cache:'no-store'})   // always ask GitHub for the newest version, so fixes arrive straight away
         .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
         .catch(() => caches.match('./index.html'))
     );
