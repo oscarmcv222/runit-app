@@ -62,7 +62,7 @@ header h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing
 <div id="notice" class="hide"></div>
 <header class="wrap" id="hd">
   <h1 id="hTitle">Today</h1>
-  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v12</span></div>
+  <div class="cd"><b id="hMonths"></b><span>to Ironman Wales</span><span id="hVer" style="display:block;opacity:.6">v13</span></div>
   <div class="sub" id="hSub"></div>
   <p id="hKcal" class="hide"></p>
 </header>
@@ -178,6 +178,33 @@ a{color:var(--acc2)}
 .q .ql{font-size:13px;color:var(--mut)}.q .qv{font:600 24px/1.15 "Space Grotesk",Inter,sans-serif}.q .qs2{font-size:12px;color:var(--mut)}
 .mlist .ml{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--dv)}
 .ml .mt{font-size:16px;font-weight:600}.ml .mx{font-size:14px;color:var(--mut)}
+.cil{margin-top:12px}
+.ci{padding:12px 0;border-top:1px solid var(--dv)}
+.cih{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.ci select.in{min-height:48px;font-size:16px;padding:8px 12px;margin-top:4px}
+.cir{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.cig{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut)}
+.cig input{width:84px;min-height:46px;border:1px solid var(--inb);border-radius:12px;background:var(--bg);font-size:17px;padding:4px 10px;text-align:right;color:var(--ink)}
+.cim{font-size:14px;color:var(--mut)}.cim b{color:var(--ink)}
+/* Cash */
+.cash-hero{display:flex;flex-direction:column;gap:2px;border-radius:26px;padding:20px 22px 22px;color:#fff;
+  background:radial-gradient(130% 150% at 100% 0%,#FF3B45 0%,#C8141F 32%,#5C0A11 68%,#1A0708 100%);box-shadow:0 10px 30px rgba(200,20,31,.25)}
+.cash-hero .hk{font-size:14px;font-weight:600;opacity:.9}
+.cash-hero .hn{font-size:clamp(58px,17vw,84px);line-height:1;letter-spacing:-2px;margin-top:6px}
+.cash-hero .hs{font-size:15px;opacity:.9;margin-top:6px;line-height:21px}
+.cgrp{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 2px;display:flex;justify-content:space-between}
+.crow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--dv)}
+.crow .g{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:var(--ink)}
+.crow .cn{font-size:16px;font-weight:600;line-height:21px}
+.crow .cx{font-size:13px;color:var(--mut);line-height:18px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.crow .ca{font:600 17px/1.2 "Space Grotesk",Inter,sans-serif;text-align:right;white-space:nowrap}
+.crow .ca small{display:block;font:400 12px/1.3 Inter,sans-serif;color:var(--mut)}
+.crow.paid .cn,.crow.paid .ca{color:var(--mut);text-decoration:line-through}
+.crow .tick{width:40px;height:40px}
+.mst{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--dv);font-size:14px}
+.mst .mm{font-weight:600}.mst .mw{color:var(--mut);line-height:19px}.mst .mv{text-align:right;white-space:nowrap}
+.mst .mv small{display:block;font-size:12px;color:var(--mut)}
+#cchart{display:block;width:100%;height:170px;margin-top:6px}
 .itbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
 .itbl td{padding:8px 4px;border-top:1px solid var(--dv);vertical-align:middle}.itbl td.n{text-align:right;white-space:nowrap}
 .itbl input{width:64px;min-height:40px;border:1px solid var(--inb);border-radius:10px;background:var(--bg);font-size:16px;padding:4px 8px;text-align:right}
@@ -213,6 +240,7 @@ nav#tabs .wrap{display:flex;padding-left:0;padding-right:0}
     <button class="tab" data-tab="week"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Week</button>
     <button class="tab" data-tab="food"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7 0 2 1 3 3 3"/></svg>Food</button>
     <button class="tab" data-tab="log"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4 7h.5M4 12h.5M4 17h.5"/></svg>Log</button>
+    <button class="tab" data-tab="cash"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>Cash</button>
     <button class="tab tab-mac" data-tab="sundays"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac Sundays</button>
   </div>
 </nav>
@@ -281,6 +309,25 @@ textarea.in{min-height:72px;resize:vertical}
   </form>
 </dialog>
 
+<dialog id="cd">
+  <form id="cdForm" novalidate>
+    <h3 id="cdTitle">Cost</h3>
+    <div class="f"><label for="cName">What it is</label><input id="cName" class="in" maxlength="80" autocomplete="off"></div>
+    <div class="f"><span class="l">Group</span><div class="sg" id="cGrpSeg"></div></div>
+    <div class="f"><label for="cAmt">Amount</label>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px"><input id="cAmt" class="in" inputmode="decimal" autocomplete="off"><div class="sg" id="cCurSeg" style="grid-template-columns:1fr 1fr"></div></div></div>
+    <div class="f"><label for="cWhen">When you'll pay it</label><input type="month" id="cWhen" class="in"></div>
+    <div class="f"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="cOngoing" style="width:22px;height:22px"> Spread over the training (paid bit by bit)</label></div>
+    <div class="f"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="cPaid" style="width:22px;height:22px"> Already paid</label></div>
+    <div class="f"><label for="cNote">Note</label><textarea id="cNote" class="in" maxlength="400"></textarea></div>
+    <div class="acts">
+      <button type="button" class="ghost del hide" id="cDel">Delete</button>
+      <button type="button" class="ghost" id="cCancel">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="rd">
   <form id="rdForm" novalidate>
     <h3>Race date</h3>
@@ -317,7 +364,7 @@ textarea.in{min-height:72px;resize:vertical}
    - It does no training calculations (zones, loads, calories from macros).
      Any added later must come from cited research, noted here. */
 
-const APP_VERSION = '12';  // shown at the bottom of Today, so you can see which copy you're on
+const APP_VERSION = '13';  // shown at the bottom of Today, so you can see which copy you're on
 const KEY = 'runit.v1';               // where data is saved in this browser (kept from the first version)
 const EST_RACE = '2028-09-17';        // estimate until the official date is set
 const SPORTS = [
@@ -429,11 +476,52 @@ const list = x => Array.isArray(x) ? x : (x && typeof x === 'object' ? Object.va
 const arr = (x, f) => list(x).map(f).filter(Boolean);
 const dict = (x, f) => { const o = {}; for (const r of list(x)) { const c = f(r); if (c) o[c.date] = c; } return o; };
 
+/* ---------- cash: the Ironman Wales budget ----------
+   Starting costs looked up in December 2026. Each note says where the number came from,
+   or that it's an estimate. You can change or delete any of them. */
+const CASH_GROUPS = [['race','Race'], ['travel','Travel'], ['gear','Gear'], ['training','Training']];
+const CASH_DEFAULTS = [
+  ['c-entry','race','IRONMAN Wales 2028 entry',700,'GBP','2027-09',false,"Estimate. General entry for 2024 was £559 and prices have gone up since; the 2028 price isn't out yet. Entries open at the race the year before, and 2027 sold out within 24 hours. Charity and travel-package places cost more."],
+  ['c-703','race','Lead-up half (e.g. 70.3 Geelong, March 2028)',550,'AUD','2027-10',false,"Estimate, no 2028 price found. Optional."],
+  ['c-eta','race','UK travel permit (ETA)',20,'GBP','2028-08',false,"£20 since 8 April 2026 (GOV.UK)."],
+  ['c-flights','travel','Flights Melbourne to London, return',2400,'AUD','2028-03',false,"Economy return fares for Sept to Oct travel started at about $2,100 to $2,200 when checked in Dec 2026 (Virgin Australia fare finder). This allows a bit more for race dates."],
+  ['c-bikefly','travel','Bike on the plane (extra baggage)',600,'AUD','2028-03',false,"Estimate. A boxed bike counts toward your bag allowance; Qantas charges $280 for each extra 5 kg between Australia and Europe. Some airlines include sports gear."],
+  ['c-bikebag','travel','Bike travel case hire (3 weeks)',180,'AUD','2028-08',false,"$60 a week (bike case rental in Geelong, Dec 2026)."],
+  ['c-train','travel','London to Tenby and back',120,'GBP','2028-08',false,"Train fares seen around £40 to £50 each way. A hire car costs more but is easier with a bike case."],
+  ['c-stay','travel','Tenby, 7 nights race week',1500,'GBP','2027-10',false,"Estimate. Tenby hotels average about £147 a night in September, but race week costs more and books out a year ahead (one house was listed at £2,000 for race week 2027)."],
+  ['c-uknights','travel','Other UK nights (2)',300,'GBP','2028-08',false,"Estimate."],
+  ['c-spend','travel','Food and spending in the UK (12 days)',600,'GBP','2028-09',false,"Estimate, about £50 a day."],
+  ['c-insure','travel','Travel insurance',250,'AUD','2028-03',false,"Estimate, not looked up. Check it covers your bike."],
+  ['c-bike','gear','New bike (planned May 2027)',3500,'AUD','2027-05',false,"Canyon Endurace road bikes with Shimano 105 were about $2,200 to $3,600 in Dec 2026. A tri bike costs much more (a Canyon Speedmax started around $8,250)."],
+  ['c-fit','gear','Bike fit',300,'AUD','2027-05',false,"Estimate."],
+  ['c-bikebits','gear','Pedals, shoes and aero bars',600,'AUD','2027-05',false,"Estimate."],
+  ['c-wetsuit','gear','Wetsuit',600,'AUD','2027-10',false,"Entry-level tri wetsuits were $500 to $615 in 2026 (Orca Athlex Float, Zone3 Advance). Delete this if you already have one."],
+  ['c-trisuit','gear','Tri suit',250,'AUD','2028-01',false,"Estimate."],
+  ['c-swim','training','Pool entry (about 180 swims)',1600,'AUD','',true,"About $8.88 a swim on a 20-visit pass ($177.60 at Stonnington pools, 2026 prices)."],
+  ['c-shoes','training','Running shoes (4 pairs)',880,'AUD','',true,"Estimate."],
+  ['c-service','training','Bike servicing, tyres and chains',600,'AUD','',true,"Estimate."],
+  ['c-fuel','training','Gels and sports drink for long sessions',800,'AUD','',true,"Estimate."],
+  ['c-physio','training','Physio or massage',600,'AUD','',true,"Estimate."]
+].map(([id, group, name, amt, cur, when, ongoing, note]) => ({id, group, name, amt, cur, when, ongoing, note, paid:false, updated:1, deleted:false}));
+function cleanCash(r){
+  if (!r || typeof r.id !== 'string') return null;
+  return {id:r.id.slice(0,64), group:CASH_GROUPS.some(g => g[0] === r.group) ? r.group : 'travel',
+    name:String(r.name || 'Cost').slice(0,80), amt:num(r.amt, 0, 1e7) || 0, cur:r.cur === 'GBP' ? 'GBP' : 'AUD',
+    when:/^\d{4}-\d{2}$/.test(r.when || '') ? r.when : '', ongoing:!!r.ongoing, note:String(r.note || '').slice(0,400),
+    paid:!!r.paid, updated:stamp(r), deleted:!!r.deleted};
+}
+function cleanCashState(c){
+  c = c && typeof c === 'object' ? c : {};
+  const v = (x, lo, hi, d) => { const n = num(x, lo, hi); return n === null ? d : n; };
+  // £1 = A$1.98 was the reference rate on 14 Dec 2026. Change it in the app as it moves.
+  return {items:arr(c.items, cleanCash), saved:v(c.saved, 0, 1e8, 0), rate:v(c.rate, 0.1, 10, 1.98), buffer:v(c.buffer, 0, 100, 10), updated:stamp(c)};
+}
+
 /* ---------- saving and loading ---------- */
 let canSave = true;
 function blank(){
-  return {v:2, sessions:[], checkins:{}, food:{}, meals:[], weights:[], bench:[],
-    settings:{raceDate:EST_RACE, raceOfficial:false, updated:0}, lastExport:0, seeded:false};
+  return {v:2, sessions:[], checkins:{}, food:{}, meals:[], weights:[], bench:[], cash:cleanCashState(null),
+    settings:{raceDate:EST_RACE, raceOfficial:false, updated:0}, lastExport:0, seeded:false, cashSeeded:false};
 }
 function load(){
   try {
@@ -442,6 +530,7 @@ function load(){
     const d = JSON.parse(raw), b = blank();
     return {v:2, sessions:arr(d.sessions, cleanSession), checkins:dict(d.checkins, cleanCheckin),
       food:dict(d.food, cleanFood), meals:arr(d.meals, cleanMeal), weights:arr(d.weights, cleanWeight), bench:arr(d.bench, cleanBench),
+      cash:cleanCashState(d.cash), cashSeeded:!!d.cashSeeded,
       settings:Object.assign(b.settings, d.settings || {}), lastExport:Number(d.lastExport) || 0, seeded:!!d.seeded};
   } catch(e) { canSave = false; return blank(); }
 }
@@ -459,6 +548,12 @@ if (!S.seeded) {
     if (!S.bench.some(b => b.id === id)) S.bench.push({id, date:'2026-12-15', kind, value, updated:1, deleted:false});
   if (!S.weights.some(w => w.id === 'w-2026-12-15')) S.weights.push({id:'w-2026-12-15', date:'2026-12-15', kg:96, updated:1, deleted:false});
   S.seeded = true;
+  save();
+}
+
+if (!S.cashSeeded) {
+  for (const r of CASH_DEFAULTS) if (!S.cash.items.some(i => i.id === r.id)) S.cash.items.push(Object.assign({}, r));
+  S.cashSeeded = true;
   save();
 }
 
@@ -510,7 +605,7 @@ function daysToRace(){
 function raceDay(){ return isDay(S.settings.raceDate) ? S.settings.raceDate : EST_RACE; }
 
 /* ---------- header ---------- */
-const TITLES = {home:'Home', today:'Today', week:'Week', food:'Food', log:'Log', bench:'Benchmarks', race:'Race', sundays:'Mac Sundays'};
+const TITLES = {home:'Home', today:'Today', week:'Week', food:'Food', log:'Log', cash:'Cash', bench:'Benchmarks', race:'Race', sundays:'Mac Sundays'};
 function stepper(label, act, nextOff){
   return `<button class="ib" data-act="${act}" data-n="-1" aria-label="Previous">${PREV}</button>
     <b style="padding:0 6px">${esc(label)}</b>
@@ -526,6 +621,8 @@ function renderHeader(){
     const end = addDays(weekOf, 6);
     sub = stepper(`${fmt(weekOf, {weekday:'short', day:'numeric'})} to ${fmt(end, {weekday:'short', day:'numeric', month:'long'})}`, 'week', false);
     if (weekOf !== weekStart(today())) sub += `<button class="link" data-act="thisweek">This week</button>`;
+  } else if (view === 'cash') {
+    sub = 'Ironman Wales budget, in Australian dollars';
   } else if (view === 'log') {
     sub = `${live().filter(s => s.status === 'done').length} sessions logged`;
   } else {
@@ -934,17 +1031,18 @@ async function workOutMacros(){
 }
 function calcHTML(){
   if (!draft.items.length || !DB) return '';
-  const short2 = n => n.length > 46 ? n.slice(0, 44) + '…' : n;
   const rows = draft.items.map((it, i) => {
     const m = itemMacros(it);
-    const opts = it.cands.map(k => { const f = DB.byKey.get(k); return `<option value="${esc(k)}"${k === it.key ? ' selected' : ''}>${esc(short2(f[1]))}</option>`; }).join('');
-    return `<tr><td><div class="sm" style="margin-bottom:4px">"${esc(it.chunk)}"</div>
-      ${it.cands.length ? `<select class="isel in" data-i="${i}" style="min-height:44px;font-size:15px;padding:6px 10px">${opts}</select>` : '<span class="sm">Not in the Australian food database (mixed takeaway dishes often aren\'t). Remove it and type the numbers from the menu or packet.</span>'}</td>
-      <td class="n"><input class="ig" data-i="${i}" inputmode="numeric" value="${it.grams}"> g</td>
-      <td class="n" id="im${i}"><b>${Math.round(m.kcal)}</b> kcal<br><span class="sm">P ${Math.round(m.p)} · C ${Math.round(m.c)} · F ${Math.round(m.f)}</span></td>
-      <td class="n"><button class="link" data-act="item-del" data-i="${i}" aria-label="Remove">✕</button></td></tr>`;
+    const opts = it.cands.map(k => { const f = DB.byKey.get(k); return `<option value="${esc(k)}"${k === it.key ? ' selected' : ''}>${esc(f[1])}</option>`; }).join('');
+    return `<div class="ci">
+      <div class="cih"><span class="sm">"${esc(it.chunk)}"</span><button class="link" data-act="item-del" data-i="${i}" aria-label="Remove ${esc(it.chunk)}">Remove</button></div>
+      ${it.cands.length ? `<select class="isel in" data-i="${i}" aria-label="Food for ${esc(it.chunk)}">${opts}</select>
+      <div class="cir"><label class="cig"><input class="ig" data-i="${i}" inputmode="decimal" value="${it.grams}" aria-label="Grams of ${esc(it.chunk)}"> g</label>
+        <span id="im${i}" class="cim"><b>${Math.round(m.kcal)}</b> kcal · P ${Math.round(m.p)} · C ${Math.round(m.c)} · F ${Math.round(m.f)}</span></div>`
+      : '<p class="hint" style="margin:4px 0 0">Not in the Australian food database (mixed takeaway dishes often aren\'t). Remove it and type the numbers from the menu or packet.</p>'}
+    </div>`;
   }).join('');
-  return `<table class="itbl"><tbody>${rows}</tbody></table>
+  return `<div class="cil">${rows}</div>
     <p class="hint">Portions are typical sizes I've assumed, so change the grams to what you actually ate. Values per 100 g are from the Australian Food Composition Database (FSANZ, Release 3). Totals fill in the boxes below.</p>`;
 }
 let draft = {text:'', p:'', c:'', f:'', kcal:'', items:[]};
@@ -1036,6 +1134,116 @@ function vHome(){
     <button class="q" data-tab="food"><span class="ql">Food</span><span class="qv">${tF.any ? Math.round(tF.kcal) : '–'}</span><span class="qs2">${tF.any ? 'kcal today' : 'Not logged yet'}</span></button>
   </div>
   ${dash}`;
+}
+
+/* ══════════ CASH ══════════
+   Simple sums only: adds up the costs still to pay (plus the buffer), then works out the
+   steady weekly amount that has each payment saved by the month it's due. Spread-out
+   costs (pool, shoes and so on) are counted bit by bit between now and race day. */
+const money = n => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-AU');
+const monthLabel = w => fmt(w + '-01', {month:'short', year:'numeric'});
+function cashPlan(){
+  const c = S.cash, rate = c.rate, buf = 1 + c.buffer / 100;
+  const items = c.items.filter(i => !i.deleted);
+  const aud = i => i.cur === 'GBP' ? i.amt * rate : i.amt;
+  const todo = items.filter(i => !i.paid), t0 = today(), race = raceDay();
+  const dueOf = i => i.when ? (i.when + '-01' < t0 ? t0 : i.when + '-01') : race;
+  const days = d => Math.max(0, (parseDay(d) - parseDay(t0)) / 864e5);
+  const span = Math.max(1, days(race));
+  const oneOff = todo.filter(i => !i.ongoing), ong = todo.filter(i => i.ongoing);
+  const ongTot = ong.reduce((a, i) => a + aud(i), 0);
+  const needBy = d => (oneOff.filter(i => dueOf(i) <= d).reduce((a, i) => a + aud(i), 0) + ongTot * Math.min(1, days(d) / span)) * buf;
+  const total = todo.reduce((a, i) => a + aud(i), 0) * buf;
+  const paid = items.filter(i => i.paid).reduce((a, i) => a + aud(i), 0);
+  const checks = [...new Set(oneOff.map(dueOf).concat([race]))].sort();
+  let weekly = 0, tight = null;
+  for (const d of checks) { const r = (needBy(d) - c.saved) / Math.max(1, days(d) / 7); if (r > weekly) { weekly = r; tight = d; } }
+  return {total, paid, weekly, tight, needBy, aud, items, todo, oneOff, ong, ongTot, checks, days, race, t0, dueOf};
+}
+function vCash(){
+  const P = cashPlan(), c = S.cash, wk = Math.ceil(P.weekly / 5) * 5;
+  const left = Math.max(0, P.total - c.saved);
+  // Payments grouped by month, soonest first.
+  const byMonth = new Map();
+  for (const i of P.oneOff.slice().sort((a, b) => P.dueOf(a).localeCompare(P.dueOf(b)))) {
+    const k = P.dueOf(i).slice(0, 7); if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(i);
+  }
+  const ms = [...byMonth].map(([m, l]) => `<div class="mst"><span class="mm">${m === P.t0.slice(0,7) ? 'Now' : esc(monthLabel(m))}</span>
+    <span class="mw">${esc(l.map(i => i.name).join(', '))}</span><span class="mv">${money(l.reduce((a, i) => a + P.aud(i), 0))}</span></div>`).join('');
+  const row = i => `<div class="crow${i.paid ? ' paid' : ''}">
+      <button class="tick" data-act="cash-paid" data-id="${esc(i.id)}" aria-pressed="${i.paid}" aria-label="${esc(i.name)} paid">${TICK}</button>
+      <button class="g" data-act="cash-edit" data-id="${esc(i.id)}"><div class="cn">${esc(i.name)}</div>
+        <div class="cx">${i.paid ? 'Paid' : i.ongoing ? 'Spread over the training' : i.when ? esc(monthLabel(i.when)) : 'By race day'}${i.note ? ' · ' + esc(i.note) : ''}</div></button>
+      <div class="ca">${money(P.aud(i))}${i.cur === 'GBP' ? `<small>£${Math.round(i.amt).toLocaleString('en-AU')}</small>` : ''}</div>
+    </div>`;
+  const groups = CASH_GROUPS.map(([g, label]) => {
+    const l = P.items.filter(i => i.group === g);
+    if (!l.length) return '';
+    return `<div class="cgrp"><span>${label}</span><span>${money(l.reduce((a, i) => a + P.aud(i), 0))}</span></div>${l.map(row).join('')}`;
+  }).join('');
+  return `
+  <section class="cash-hero" aria-label="Budget summary">
+    <span class="hk">Ironman Wales will cost about</span>
+    <span class="num hn">${money(P.total + P.paid)}</span>
+    <span class="hs">${P.paid ? `${money(P.paid)} paid. ` : ''}${c.saved ? `${money(c.saved)} saved, ${money(left)} still to find.` : `${money(left)} still to find.`}<br>
+    ${P.weekly > 0 ? `Put aside about <b>${money(wk)} a week</b> (${money(wk * 52 / 12)} a month) and each payment is covered when it's due.` : `That's covered at these prices.`}</span>
+  </section>
+  <section class="card">
+    <div class="tiles">
+      <div class="tile"><span class="tl">Weekly amount</span><span class="num tv">${money(wk)}</span><span class="td">to stay on track</span></div>
+      <div class="tile"><span class="tl">Tightest deadline</span><span class="num tv" style="font-size:24px">${P.tight ? esc(P.tight === P.t0 ? 'Now' : fmt(P.tight, {month:'short', year:'numeric'})) : '–'}</span><span class="td">${P.tight ? money(P.needBy(P.tight)) + ' needed by then' : 'nothing due'}</span></div>
+    </div>
+    <p class="hint">Includes a ${c.buffer}% buffer for prices going up. Pounds are converted at £1 = A$${c.rate}.</p>
+  </section>
+  <section class="card">
+    <h2>Your numbers</h2>
+    <div class="f"><label class="lab" for="cSaved">Saved for the race so far</label><div class="uw"><input id="cSaved" class="field" inputmode="decimal" value="${c.saved || ''}" placeholder="0"><span>AUD</span></div>
+      <p class="hint">Money set aside now. Don't count costs you've ticked as paid.</p></div>
+    <div class="g2" style="margin-top:12px">
+      <div><label class="lab" for="cRate">£1 in A$</label><input id="cRate" class="field" style="padding-right:16px" inputmode="decimal" value="${c.rate}"></div>
+      <div><label class="lab" for="cBuf">Buffer</label><div class="uw"><input id="cBuf" class="field" inputmode="numeric" value="${c.buffer}"><span>%</span></div></div>
+    </div>
+    <p class="hint">The exchange rate was 1.98 on 14 Dec 2026. Update it now and then.</p>
+  </section>
+  <section class="card">
+    <h2>Saving vs what's due</h2>
+    <div class="leg"><span><i style="background:#eb6263"></i>Needed by then</span><span><i style="background:#338ced"></i>Saved, at ${money(wk)} a week</span></div>
+    <svg id="cchart" role="img" aria-label="Line chart of the money needed by each date against savings at ${money(wk)} a week"></svg>
+  </section>
+  <section class="card">
+    <h2>Coming up</h2>
+    ${ms || '<p class="sm">No one-off payments left.</p>'}
+    ${P.ongTot ? `<div class="mst"><span class="mm">Ongoing</span><span class="mw">${esc(P.ong.map(i => i.name.replace(/ \(.*\)$/, '')).join(', '))}, bit by bit</span><span class="mv">${money(P.ongTot)}</span></div>` : ''}
+  </section>
+  <section class="card">
+    <h2>All costs</h2>
+    <p class="hint lead">Tap a cost to change it. Tick it when it's paid.</p>
+    ${groups}
+    <div class="row" style="margin-top:14px"><button class="ghost" data-act="cash-add">Add a cost</button></div>
+    <p class="hint">Prices are what I found in December 2026. 2028 prices aren't out yet, so the notes say which numbers are estimates. This adds the costs up and divides by the weeks left. It isn't financial advice.</p>
+  </section>`;
+}
+function drawCash(){
+  const svg = $('cchart'); if (!svg) return;
+  const P = cashPlan(), c = S.cash, wk = Math.ceil(P.weekly / 5) * 5;
+  const W = svg.clientWidth || 320, H = 170, L = 52, R = 8, T = 10, B = 24;
+  const span = Math.max(1, P.days(P.race));
+  const x = d => L + P.days(d) / span * (W - L - R);
+  const end = c.saved + wk * span / 7;
+  const top = Math.max(P.needBy(P.race), end, 1);
+  const y = v => T + (1 - v / top) * (H - T - B);
+  let g = '';
+  for (const v of [0, top / 2, top]) g += `<line x1="${L}" y1="${y(v).toFixed(1)}" x2="${W - R}" y2="${y(v).toFixed(1)}" stroke="#2A2A2A"/>` + txt(L - 6, y(v) + 4, money(v), 'end');
+  // Needed line, sampled every week, with steps where payments fall due.
+  const pts = []; for (let dd = 0; dd <= span; dd += 7) pts.push(addDays(P.t0, dd));
+  const all = [...new Set(pts.concat(P.checks))].sort();
+  const need = [];
+  for (const d of all) { const before = P.needBy(addDays(d, -1)); if (d !== P.t0) need.push([x(d), y(before)]); need.push([x(d), y(P.needBy(d))]); }
+  g += `<polyline points="${need.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#eb6263" stroke-width="2" stroke-linejoin="round"/>`;
+  g += `<line x1="${x(P.t0)}" y1="${y(c.saved).toFixed(1)}" x2="${x(P.race).toFixed(1)}" y2="${y(end).toFixed(1)}" stroke="#338ced" stroke-width="2" stroke-dasharray="6 4"/>`;
+  g += P.checks.map(d => `<circle cx="${x(d).toFixed(1)}" cy="${y(P.needBy(d)).toFixed(1)}" r="8" fill="transparent"><title>${esc(fmt(d, {month:'short', year:'numeric'}))}: ${money(P.needBy(d))} needed, ${money(c.saved + wk * P.days(d) / 7)} saved</title></circle><circle cx="${x(d).toFixed(1)}" cy="${y(P.needBy(d)).toFixed(1)}" r="3.5" fill="#eb6263" pointer-events="none"/>`).join('');
+  g += txt(L, H - 6, 'Now') + txt((L + W - R) / 2, H - 6, fmt(addDays(P.t0, Math.round(span / 2)), {month:'short', year:'numeric'}), 'middle') + txt(W - R, H - 6, fmt(P.race, {month:'short', year:'numeric'}), 'end');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
 }
 
 /* ══════════ RACE ══════════ */
@@ -1288,17 +1496,18 @@ function drawPred(){
 function render(){
   document.body.classList.toggle('wide', view === 'sundays');
   renderHeader();
-  $('main').innerHTML = ({home:vHome, today:vToday, week:vWeek, food:vFood, log:vLog, bench:vBench, race:vRace, sundays:vSundays})[view]();
+  $('main').innerHTML = ({home:vHome, today:vToday, week:vWeek, food:vFood, log:vLog, cash:vCash, bench:vBench, race:vRace, sundays:vSundays})[view]();
   if (view === 'bench') drawWeight();
   if (view === 'food') { drawWeight(); drawMacros(); }
   if (view === 'sundays' || view === 'home') drawSundays();
+  if (view === 'cash') drawCash();
 }
 function go(v){
   if (!TITLES[v]) v = 'home';
   if (v !== view) { view = v; armed.clear(); window.scrollTo(0, 0); }
   render();
 }
-const ro = new ResizeObserver(() => { if (view === 'bench' || view === 'food') drawWeight(); else if (view === 'sundays' || view === 'home') drawSundays(); });
+const ro = new ResizeObserver(() => { if (view === 'bench' || view === 'food') drawWeight(); else if (view === 'sundays' || view === 'home') drawSundays(); else if (view === 'cash') drawCash(); });
 ro.observe($('main'));
 
 /* ---------- taps ---------- */
@@ -1338,6 +1547,9 @@ document.addEventListener('click', e => {
   }
   else if (a === 'slot') { mealSlot = b.dataset.v; render(); }
   else if (a === 'calc') workOutMacros();
+  else if (a === 'cash-add') openCash(null);
+  else if (a === 'cash-edit') openCash(id);
+  else if (a === 'cash-paid') { const i = S.cash.items.find(x => x.id === id); if (i) { i.paid = !i.paid; i.updated = Date.now(); save(); render(); } }
   else if (a === 'item-del') { draft.items.splice(Number(b.dataset.i), 1); if (draft.items.length) syncDraftFromItems(); else draft.kcal = draft.p = draft.c = draft.f = ''; render(); }
   else if (a === 'meal-add') addMeal();
   else if (a === 'meal-del') {
@@ -1370,6 +1582,14 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.classList && t.classList.contains('isel')) { const it = draft.items[Number(t.dataset.i)]; if (it) { it.key = t.value; syncDraftFromItems(); render(); } }
+  else if (['cSaved', 'cRate', 'cBuf'].includes(t.id)) {
+    const v = Number(String(t.value).replace(/[$,\s]/g, '').replace(',', '.'));
+    const k = {cSaved:'saved', cRate:'rate', cBuf:'buffer'}[t.id], lim = {saved:[0, 1e8], rate:[0.1, 10], buffer:[0, 100]}[k];
+    if (t.value.trim() === '' && k === 'saved') S.cash.saved = 0;
+    else if (Number.isFinite(v) && v >= lim[0] && v <= lim[1]) S.cash[k] = v;
+    else { toast('That number doesn\'t look right'); render(); return; }
+    S.cash.updated = Date.now(); save(); render();
+  }
 });
 // Typing: saved straight away, without redrawing the screen (so the keyboard stays open).
 document.addEventListener('input', e => {
@@ -1382,7 +1602,7 @@ document.addEventListener('input', e => {
     if (it) {
       it.grams = Math.max(0, Number(String(t.value).replace(',', '.')) || 0);
       const m = itemMacros(it), cell = $('im' + t.dataset.i);
-      if (cell) cell.innerHTML = `<b>${Math.round(m.kcal)}</b> kcal<br><span class="sm">P ${Math.round(m.p)} · C ${Math.round(m.c)} · F ${Math.round(m.f)}</span>`;
+      if (cell) cell.innerHTML = `<b>${Math.round(m.kcal)}</b> kcal · P ${Math.round(m.p)} · C ${Math.round(m.c)} · F ${Math.round(m.f)}`;
       syncDraftFromItems();
       for (const [id, k] of [['fK','kcal'], ['fP','p'], ['fC','c'], ['fF','f']]) if ($(id)) $(id).value = draft[k];
     }
@@ -1558,7 +1778,45 @@ $('rdForm').addEventListener('submit', e => {
   S.settings.updated = Date.now();
   save(); render(); $('rd').close();
 });
-for (const d of [$('ed'), $('bd'), $('rd')]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+/* ---------- one cost (Cash tab) ---------- */
+$('cGrpSeg').innerHTML = CASH_GROUPS.map(([g, l]) => `<input type="radio" name="cgrp" id="cg-${g}" value="${g}"><label for="cg-${g}">${l}</label>`).join('');
+$('cCurSeg').innerHTML = [['AUD','A$'], ['GBP','£']].map(([c, l]) => `<input type="radio" name="ccur" id="cc-${c}" value="${c}"><label for="cc-${c}">${l}</label>`).join('');
+let cashEditing = null;
+function openCash(id){
+  const i = id ? S.cash.items.find(x => x.id === id) : null;
+  cashEditing = i ? i.id : null;
+  $('cdTitle').textContent = i ? 'Change cost' : 'Add a cost';
+  $('cName').value = i ? i.name : '';
+  $('cg-' + (i ? i.group : 'gear')).checked = true;
+  $('cc-' + (i ? i.cur : 'AUD')).checked = true;
+  $('cAmt').value = i ? i.amt : '';
+  $('cWhen').value = i ? i.when : '';
+  $('cOngoing').checked = i ? i.ongoing : false;
+  $('cPaid').checked = i ? i.paid : false;
+  $('cNote').value = i ? i.note : '';
+  $('cDel').classList.toggle('hide', !i); $('cDel').textContent = 'Delete'; delete $('cDel').dataset.armed;
+  $('cd').showModal();
+}
+$('cCancel').addEventListener('click', () => $('cd').close());
+$('cDel').addEventListener('click', () => {
+  const b = $('cDel');
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Tap again to delete'; return; }
+  const i = S.cash.items.find(x => x.id === cashEditing);
+  if (i) { i.deleted = true; i.updated = Date.now(); save(); render(); toast('Cost deleted'); }
+  $('cd').close();
+});
+$('cdForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const amt = num(String($('cAmt').value).replace(/[$£,\s]/g, ''), 0, 1e7);
+  if (amt === null) { toast('Type an amount'); return; }
+  const rec = cleanCash({id:cashEditing || newId(), group:radio('cgrp'), name:$('cName').value.trim() || 'Cost', amt, cur:radio('ccur'),
+    when:$('cWhen').value, ongoing:$('cOngoing').checked, note:$('cNote').value.trim(), paid:$('cPaid').checked, updated:Date.now()});
+  const k = S.cash.items.findIndex(x => x.id === rec.id);
+  if (k >= 0) S.cash.items[k] = rec; else S.cash.items.push(rec);
+  save(); render(); $('cd').close(); toast(k >= 0 ? 'Cost updated' : 'Cost added');
+});
+
+for (const d of [$('ed'), $('bd'), $('rd'), $('cd')]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 
 /* ---------- export ---------- */
 // Rows with the same columns as the "Run It weekly dashboard" files on the Mac side
@@ -1588,7 +1846,7 @@ function dashboardRows(){
 async function exportData(){
   const data = {app:'run-it', version:2, exported:new Date().toString(), settings:S.settings,
     sessions:S.sessions, checkins:Object.values(S.checkins), food:Object.values(S.food), meals:S.meals, weights:S.weights, bench:S.bench,
-    for_dashboard:dashboardRows()};
+    cash:S.cash, for_dashboard:dashboardRows()};
   const text = JSON.stringify(data, null, 1);
   const name = `run-it-${today()}.json`;
   const done = msg => { S.lastExport = Date.now(); save(); render(); toast(msg); };
@@ -1642,6 +1900,11 @@ fileIn.addEventListener('change', async e => {
   [S.checkins, k] = mergeDict(S.checkins, inc.checkins, cleanCheckin); n += k;
   [S.food, k] = mergeDict(S.food, inc.food, cleanFood); n += k;
   [S.meals, k] = mergeArr(S.meals, inc.meals, cleanMeal); n += k;
+  if (inc.cash && typeof inc.cash === 'object') {
+    const ic = cleanCashState(inc.cash);
+    [S.cash.items, k] = mergeArr(S.cash.items, inc.cash.items, cleanCash); n += k;
+    if (ic.updated > S.cash.updated) { S.cash.saved = ic.saved; S.cash.rate = ic.rate; S.cash.buffer = ic.buffer; S.cash.updated = ic.updated; n++; }
+  }
   const st = inc.settings || {};
   if ((Number(st.updated) || 0) > (S.settings.updated || 0) && isDay(st.raceDate)) {
     S.settings = {raceDate:st.raceDate, raceOfficial:!!st.raceOfficial, updated:Number(st.updated)}; n++;
